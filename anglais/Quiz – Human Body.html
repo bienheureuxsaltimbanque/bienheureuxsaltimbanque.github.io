@@ -1,0 +1,509 @@
+<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Quiz – Human Body</title>
+<style>
+:root{--bg:#f6f5f1;--fg:#1d1d1b;--card:#fff;--ac:#2456c9;--ok:#1f8a4c;--ko:#c93a2a;--bd:#d9d6cc;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17181b;--fg:#ecebe6;--card:#222428;--ac:#7ea3ff;--ok:#54c98a;--ko:#ff7a6b;--bd:#3a3d44}}
+:root[data-theme="dark"]{--bg:#17181b;--fg:#ecebe6;--card:#222428;--ac:#7ea3ff;--ok:#54c98a;--ko:#ff7a6b;--bd:#3a3d44}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.4 Georgia,'Times New Roman',serif}
+main{max-width:560px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0 .1em}p.s{margin:0 0 14px;opacity:.7;font-size:.9rem}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;padding:6px 0}
+button{font:inherit;cursor:pointer}
+.opt,.go{display:block;width:100%;text-align:left;background:var(--card);color:var(--fg);border:1.5px solid var(--bd);border-radius:12px;padding:12px;margin:8px 0}
+.go{background:var(--ac);color:#fff;border:0;text-align:center;font-weight:bold}
+.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--card))}
+.ko{border-color:var(--ko);background:color-mix(in srgb,var(--ko) 18%,var(--card))}
+.q{font-size:1.35rem;font-weight:bold;margin:8px 0 12px}
+.bar{height:6px;background:var(--bd);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac)}
+select{font:inherit;padding:6px;background:var(--card);color:var(--fg);border:1px solid var(--bd);border-radius:8px}
+input{font:inherit;width:100%;box-sizing:border-box;padding:12px;background:var(--card);color:var(--fg);border:1.5px solid var(--bd);border-radius:12px;margin-bottom:8px}.m{font-size:.9rem;opacity:.8}
+</style></head><body><main id="app"></main>
+<script>
+const D={
+"1. Les parties du corps":`the body=le corps
+an organ=un organe
+a cell=une cellule
+the skeleton=le squelette
+a bone=un os
+bone marrow=la moelle osseuse
+a cartilage=un cartilage
+a joint=une articulation
+a muscle=un muscle
+muscle tissue=le tissu musculaire
+a biceps=un biceps
+flesh=la chair
+a tendon=un tendon
+a membrane=une membrane
+a mucous membrane=une muqueuse
+the blood=le sang
+the bloodstream=le système sanguin
+in the bloodstream=dans le sang
+to bleed=saigner
+an artery=une artère
+a vein=une veine
+a blood vessel=un vaisseau sanguin
+red/white corpuscles=des globules rouges/blancs
+the skin=la peau
+a nail=un ongle
+the pores=les pores
+a hair=un poil
+hair=les poils, les cheveux
+hairy=poilu
+a nerve=un nerf
+the nervous system=le système nerveux
+a gland=une glande`,
+"2. La tête":`the skull=le crâne
+the scalp=le cuir chevelu
+the face=le visage
+the profile=le profil
+the forehead, the brow=le front
+a temple=une tempe
+a cheek=une joue
+a cheekbone=une pommette
+a jaw=une mâchoire
+the upper/lower jaw=la mâchoire supérieure/inférieure
+the jawbone=le maxillaire
+the chin=le menton
+the brain=le cerveau
+the nose=le nez
+the nostrils=les narines
+an ear=une oreille
+the earlobe=le lobe de l'oreille
+the eardrum=le tympan
+the eye=l'œil
+an eyelid=une paupière
+an eyelash=un cil
+an eyebrow=un sourcil
+the eyeball=le globe oculaire
+the iris=l'iris
+the eye socket=l'orbite oculaire
+the pupil=la pupille, la prunelle
+the retina=la rétine
+the cornea=la cornée
+the mouth=la bouche
+the tongue=la langue
+a lip=une lèvre
+the upper/lower lip=la lèvre supérieure/inférieure
+the gums=les gencives
+the palate=le palais
+a tooth=une dent
+a molar=une molaire
+an eyetooth=une canine
+an incisor=une incisive
+a wisdom tooth=une dent de sagesse
+the milk teeth=les dents de lait
+the neck=le cou
+the throat=la gorge
+the back of the neck=la nuque
+a shoulder=une épaule
+a shoulder blade=une omoplate
+the collarbone=la clavicule
+the Adam's apple=la pomme d'Adam
+the windpipe=la trachée
+the larynx=le larynx
+the pharynx=le pharynx
+the oesophagus, the esophagus=l'œsophage
+the vocal chords=les cordes vocales
+the tonsils=les amygdales`,
+"3. Le torse":`the trunk=le tronc
+the chest=la poitrine, la cage thoracique
+the breasts=les seins (d'une femme), la poitrine
+the bust=le buste
+the breastbone=le sternum
+a rib=une côte
+the thorax=le thorax
+the heart=le cœur
+to beat=battre (cœur)
+a lung=un poumon
+the bronchial tubes=les bronches
+the aorta=l'aorte
+the digestive system=le système digestif
+the stomach=l'estomac
+the liver=le foie
+the gall bladder=la vésicule biliaire
+the spleen=la rate
+the diaphragm=le diaphragme
+the waist=la taille
+the belly, the tummy=le ventre
+the abdomen=l'abdomen
+the bowels, the intestines=les intestins
+the guts=les boyaux
+the appendix=l'appendice
+the navel=le nombril
+a kidney=un rein
+the bladder=la vessie
+the bottom=le derrière
+the buttocks=les fesses
+the groin=l'aine
+the womb, the uterus=l'utérus
+the vagina=le vagin
+an ovary=un ovaire
+the genitals=les organes génitaux
+the penis=le pénis, le sexe
+the testicles=les testicules
+the back=le dos
+the small of the back=le creux des reins
+the spine=l'épine dorsale
+the backbone, the spinal column=la colonne vertébrale
+a vertebra=une vertèbre`,
+"4. Les membres":`an arm=un bras
+the elbow=le coude
+the wrist=le poignet
+the forearm=l'avant-bras
+the armpit=l'aisselle
+a hand=une main
+the back of the hand=le dos de la main
+the palm=la paume
+the fist=le poing
+the knuckle=l'articulation du doigt
+a finger=un doigt
+the thumb=le pouce
+the forefinger=l'index
+the middle finger=le majeur
+the ring finger=l'annulaire
+the little finger, the pinkie, the pinky=le petit doigt, l'auriculaire
+a fingernail=un ongle de la main
+to be right-handed=être droitier
+to be left-handed=être gaucher
+a leg=une jambe
+the knee=le genou
+to sit on sb's lap=s'asseoir sur les genoux de qqn
+the kneecap=la rotule
+the hip=la hanche
+the thigh=la cuisse
+the ankle=la cheville
+the calf=le mollet
+the shinbone=le tibia
+the thighbone=le fémur
+to break one's hip=se casser le col du fémur
+the pelvis=le bassin
+a foot=un pied
+the heel=le talon
+the sole of the foot=la plante du pied
+a toe=un orteil
+the big toe=le gros orteil
+the little toe=le petit orteil
+a toenail=un ongle de pied`,
+"5. Le visage":`the features=les traits
+to have delicate features=avoir les traits fins
+freckles=des taches de rousseur
+a freckled face=un visage plein de taches de rousseur
+a mole, a beauty spot=un grain de beauté
+a dimple=une fossette
+a wrinkle, a line=une ride
+wrinkled=ridé
+the complexion=le teint
+to have a fresh complexion=avoir le teint frais
+greasy/dry skin=une peau grasse/sèche
+to have soft/rough skin=avoir la peau douce/rêche
+a pimple, a spot=un bouton
+pimply, spotty=boutonneux
+What colour are her eyes?=De quelle couleur sont ses yeux ?
+to have blue/brown/green eyes=avoir les yeux bleus/marrons/verts
+deep-set/bulging eyes=des yeux caves/globuleux
+to have bags under one's eyes=avoir des poches sous les yeux
+a Roman/snub/flat/pointed nose=un nez aquilin/retroussé/épaté/pointu
+a moustache=une moustache
+a beard=une barbe
+to have a beard=porter la barbe
+whiskers=des favoris
+sideboards, sideburns=des pattes
+a stubbly chin=un menton mal rasé
+to have a five-o'clock shadow=être mal rasé`,
+"6. Les cheveux":`a hair (cheveu)=un cheveu
+the hair=les cheveux, la chevelure
+a fine head of hair=de beaux cheveux
+a lock of hair=une mèche de cheveux
+a curl=une boucle
+to have short/long/shoulder-length hair=avoir les cheveux courts/longs/mi-longs
+to have curly/straight hair=avoir les cheveux frisés/raides
+to have wavy/frizzy hair=avoir les cheveux ondulés/crépus
+blond=blond
+ash blond=blond cendré
+chestnut brown=châtain
+his hair is dark, he has dark hair, he is dark-haired=il a les cheveux bruns
+a brunette=une brune
+to have red hair, to have ginger hair, to be redheaded=être roux
+a redhead=un(e) rouquin(e)
+jet black hair=des cheveux d'ébène
+grey, gray=gris
+to be going grey=grisonner
+to have white hair=avoir les cheveux blancs
+bald=chauve
+baldness=la calvitie
+to be balding=perdre ses cheveux
+to be going thin on top=se dégarnir sur le dessus
+a wig=une perruque
+a toupee=un postiche
+dandruff=des pellicules
+a hairstyle=une coiffure
+to change one's hairstyle=changer de coiffure
+a parting, a part=une raie
+close-cropped=coupé ras
+to have a crew cut=avoir les cheveux en brosse
+a plait, a braid=une tresse, une natte
+to wear one's hair in plaits=porter des nattes
+a pigtail=une natte
+a ponytail=une queue de cheval
+a bun=un chignon
+a fringe, bangs=une frange
+dreadlocks=des (dread)locks
+to dye one's hair black=se teindre les cheveux en noir`,
+"7. Les soins des cheveux":`to do one's hair=se coiffer
+a comb=un peigne
+a brush=une brosse
+to comb/brush one's hair=se peigner/se brosser les cheveux
+to backcomb one's hair=se crêper les cheveux
+shampoo=le shampooing
+to shampoo one's hair=se faire un shampooing
+hairspray, (hair) lacquer=la laque
+a hairslide=une barrette
+a hairgrip, a bobby pin=une pince
+a hairpin=une épingle à cheveux
+a hairnet=un filet (à cheveux)
+(hair) rollers=des rouleaux
+(hair) curlers=des bigoudis
+a hairdryer=un sèche-cheveux
+hairdressing=la coiffure (métier)
+a hairdresser, a hairstylist=un(e) coiffeur(-euse)
+a barber=un coiffeur (à l'ancienne) pour hommes
+a hairdressing salon=un salon de coiffure
+a barbershop=un salon de coiffure (à l'ancienne) pour hommes
+to have one's hair done=se faire coiffer
+a haircut=une coupe de cheveux
+to have one's hair cut=se faire couper les cheveux
+to have a trim=se faire rafraîchir les cheveux
+a shampoo and set=une mise en plis
+to have one's hair set=se faire faire une mise en plis
+to have a blow dry=se faire faire un brushing
+to have one's hair bleached=se faire décolorer
+a rinse=un rinçage
+to have highlights put in=se faire faire des mèches
+a perm=une permanente
+to give sb a perm, to perm sb's hair=faire une permanente à qqn`,
+"8. La taille et la morphologie":`height=la taille
+to be six feet tall=mesurer 1,80 mètre
+to be of average height=être de taille moyenne
+tall=grand
+big=grand et fort
+small, short=petit
+a giant=un géant
+a dwarf=un(e) nain(e)
+build=la carrure
+broad-shouldered=de forte carrure
+well-built=bien bâti
+muscular=musclé (corps, membre, personne)
+brawny=musclé (homme)
+squat=courtaud
+thickset=trapu
+stocky=râblé
+my figure=ma silhouette
+to keep one's figure=garder la ligne
+slim=mince
+slight=menu
+petite=menue (femme)
+slender=élancé, svelte
+leggy=tout en jambes
+thin, lean=maigre
+as thin as a rake=maigre comme un clou
+skinny=maigre
+to be all skin and bone=n'avoir que la peau et les os
+lanky=dégingandé
+puny=chétif, frêle
+a weakling=un gringalet
+gaunt, emaciated=émacié
+fat=gros
+to put on weight, to get fatter=grossir
+to be overweight=être trop gros
+stout=corpulent
+obese=obèse
+obesity=l'obésité
+hefty=costaud
+flabby=flasque
+plump=grassouillet
+chubby=potelé
+chubby-faced, chubby-cheeked=joufflu
+dumpy=boulot
+sturdy=vigoureux
+buxom=bien en chair (femme)
+tubby=rondelet
+beauty=la beauté
+beautiful=beau (femme)
+gorgeous=superbe
+handsome, good-looking=beau (homme)
+attractive=séduisant
+pretty=joli (femme)
+charming=charmant
+sweet, cute=mignon
+well-groomed=soigné
+to have class=avoir de la classe
+a beauty competition, a beauty contest=un concours de beauté
+a beauty queen=une reine de beauté
+ugly=laid
+ugliness=la laideur
+unattractive=peu attirant
+plain, homely=quelconque, ordinaire
+shabby=minable
+unkempt=peu soigné
+pale=pâle
+fair=clair (teint)
+sallow=cireux
+to be dark=avoir le teint mat
+tanned=bronzé
+ruddy=rougeaud
+to look like sb=ressembler à qqn
+a resemblance=une ressemblance
+to be the spitting image of sb=être le portrait craché de qqn
+a double, a lookalike=un sosie`,
+"9. Les soins de beauté":`makeup=le maquillage
+to put one's makeup on=se maquiller
+heavily made-up=très maquillé
+cosmetics=les produits de maquillage
+to remove one's makeup=se démaquiller
+to cleanse one's skin=se nettoyer la peau
+a cream=une crème
+a moisturizer=une crème hydratante
+a lotion=une lotion
+a face pack=un masque de beauté
+foundation=le fond de teint
+face powder=la poudre
+a powder compact=un poudrier
+eye shadow=le fard à paupières
+an eyebrow pencil=un crayon pour les yeux
+mascara=le mascara
+lipstick=le rouge à lèvres
+to put on lipstick=se mettre du rouge à lèvres
+rouge=le rouge à joues
+tweezers=une pince à épiler
+perfume=le parfum
+eau de Cologne=l'eau de Cologne
+toilet water=l'eau de toilette
+to put on some perfume=se parfumer
+a bottle of perfume=un flacon de parfum
+to do one's nails=se faire les ongles
+a nailbrush=une brosse à ongles
+to cut one's nails=se couper les ongles
+to file one's nails=se limer les ongles
+nail-clippers=un coupe-ongles
+a nail file=une lime à ongles
+to manicure one's nails=se faire une manucure
+to give sb a manicure=faire une manucure à qqn
+a manicurist=une manucure (personne)
+a manicure=une manucure
+to cut one's toenails=se couper les ongles des doigts de pied
+to have a pedicure=se faire soigner les pieds
+nail varnish, nail polish=le vernis à ongles
+nail polish remover=le dissolvant
+handcream=la crème pour les mains
+a beauty parlour, a beauty parlor=un institut de beauté
+a beautician=une esthéticienne
+to have a facelift=se faire faire un lifting`,
+"10. L'hygiène":`hygienic=hygiénique
+body odour, BO=les odeurs de transpiration
+to smell=sentir mauvais
+to have fresh/bad breath=avoir bonne/mauvaise haleine
+to freshen up=faire un brin de toilette
+to soap o.s.=se savonner
+to dry o.s.=se sécher
+to have a wash=se laver
+to wash one's hands=se laver les mains
+to have a bath, to take a bath=prendre un bain
+to run a bath=faire couler un bain
+a shower=une douche
+to have a shower, to take a shower=prendre une douche
+to have a quick wash=se débarbouiller
+to wash up (britannique)=faire la vaisselle
+to bathe (britannique)=se baigner dans la mer ou dans une rivière
+soap=le savon
+a bar of soap=un savon
+shower gel=le gel douche
+a deodorant=un déodorant
+a sponge=une éponge
+a massage glove=un gant de crin
+a flannel=un gant de toilette
+bubble bath=le bain moussant
+a sponge bag=une trousse de toilette
+to clean one's teeth=se laver les dents
+to brush one's teeth=se brosser les dents
+a toothbrush=une brosse à dents
+dental floss=le fil dentaire
+to floss one's teeth=utiliser du fil dentaire
+toothpaste=la pâte dentifrice
+a tube of toothpaste=un tube de dentifrice
+mouthwash=le bain de bouche
+toilet paper=le papier hygiénique
+a roll of toilet paper=un rouleau de papier hygiénique
+a wipe=une lingette
+a sanitary towel, a sanitary napkin=une serviette hygiénique
+a tampon=un tampon hygiénique
+to shave, to have a shave=se raser
+to trim one's beard=se tailler la barbe
+a razor=un rasoir
+an electric razor, a shaver=un rasoir électrique
+a cut-throat razor=un rasoir à main
+a shaving brush=un blaireau
+a razor blade=une lame de rasoir
+shaving cream=la crème à raser
+shaving foam=la mousse à raser
+shaving gel=le gel de rasage
+after-shave=la lotion après-rasage`
+};
+const S={};for(const k in D)S[k]=D[k].split("\n").map(l=>{const i=l.indexOf("=");const p=[l.slice(0,i),l.slice(i+1)];p.cat=k;return p});
+const ALL=Object.values(S).flat();
+const $=document.getElementById("app");
+const sh=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+let Q,i,score,miss,sel=new Set(Object.keys(S)),dir="mix",n="20",md="qcm";
+function home(){
+$.innerHTML=`<h1>🫀 Human Body</h1><p class="s">${ALL.length} mots et expressions · unité 1</p>
+<div class="card"><b>Thèmes</b>${Object.keys(S).map(k=>`<label><input type="checkbox" data-k="${k}" ${sel.has(k)?"checked":""}> ${k} (${S[k].length})</label>`).join("")}</div>
+<div class="card"><label>Sens : <select id="d"><option value="mix">Mixte</option><option value="ef">Anglais → Français</option><option value="fe">Français → Anglais</option></select></label>
+<label>Mode : <select id="mo"><option value="qcm">Choix multiples</option><option value="type">Saisie (je tape la réponse)</option></select></label>
+<label>Questions : <select id="nn"><option>10</option><option>20</option><option>50</option><option value="all">Toutes</option></select></label></div>
+<button class="go" id="st">Commencer</button>`;
+$.querySelectorAll("[data-k]").forEach(c=>c.onchange=()=>c.checked?sel.add(c.dataset.k):sel.delete(c.dataset.k));
+d.value=dir;nn.value=n;
+mo.value=md;mo.onchange=()=>md=mo.value;d.onchange=()=>dir=d.value;nn.onchange=()=>n=nn.value;
+st.onclick=()=>{const p=[...sel].flatMap(k=>S[k]);if(!p.length)return;start(p)}}
+function start(p){let a=sh(p);if(n!=="all")a=a.slice(0,+n);Q=a;i=0;score=0;miss=[];ask()}
+function ask(){
+if(i>=Q.length)return end();
+const it=Q[i],ef=dir==="ef"||(dir==="mix"&&Math.random()<.5),qi=ef?0:1,ai=1-qi;
+if(md==="type"){
+const nz=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/œ/g,"oe").replace(/’/g,"'").trim();
+const cl=s=>nz(s).replace(/\(.*?\)/g,"").replace(/[^a-z0-9' ]+/g," ").replace(/\s+/g," ").trim();
+const ns=s=>cl(s).replace(/^(?:(?:un|une|le|la|les|des|a|an|the|to)\s+|l')/,"");
+const good=(u,a)=>{const x=ns(u);return x&&(cl(a)===cl(u)||a.split(/,\s*/).some(p=>ns(p)===x))};
+$.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="m">${i+1} / ${Q.length} · score ${score}</p>
+<div class="q">${it[qi]}</div><input id="ip" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="${ef?"En français…":"In English…"}"><button class="go" id="vb">Valider</button><div id="nx"></div>`;
+ip.focus();let done=0;
+const next=()=>{i++;ask()};
+const chk=()=>{if(done){next();return}
+done=1;const r=good(ip.value,it[ai]);ip.disabled=true;
+if(r){score++;ip.classList.add("ok");nx.innerHTML="<p><b>✅ Correct !</b> "+it[ai]+"</p>"}
+else{miss.push(it);ip.classList.add("ko");nx.innerHTML=`<p><b>❌ Faux.</b> Réponse : <b>${it[ai]}</b></p><button class="opt" id="ov">J'avais juste (synonyme)</button>`;
+ov.onclick=()=>{score++;miss.pop();ip.className="ok";nx.innerHTML="<p><b>✅ Compté juste.</b> "+it[ai]+"</p>"}}
+vb.textContent=i+1>=Q.length?"Voir le résultat":"Suivant"};
+vb.onclick=chk;ip.onkeydown=e=>{if(e.key==="Enter")chk()};
+return}
+const cat=it.cat,pool=cat?S[cat]:ALL;
+let badPool=sh(pool.filter(x=>x[ai]!==it[ai]));
+if(badPool.length<3){const extra=sh(ALL.filter(x=>x[ai]!==it[ai]&&!badPool.includes(x)));badPool=badPool.concat(extra)}
+const bad=badPool.slice(0,3).map(x=>x[ai]);
+const opts=sh([it[ai],...bad]);
+$.innerHTML=`<div class="bar"><i style="width:${i/Q.length*100}%"></i></div><p class="m">${i+1} / ${Q.length} · score ${score}</p>
+<div class="q">${it[qi]}</div>${opts.map(o=>`<button class="opt">${o}</button>`).join("")}<div id="nx"></div>`;
+let done=0;
+$.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{if(done)return;done=1;
+const right=b.textContent===it[ai];
+if(right)score++;else miss.push(it);
+$.querySelectorAll(".opt").forEach(x=>{if(x.textContent===it[ai])x.classList.add("ok");else if(x===b)x.classList.add("ko")});
+nx.innerHTML=`<button class="go">${i+1>=Q.length?"Voir le résultat":"Suivant"}</button>`;
+nx.firstChild.onclick=()=>{i++;ask()}})}
+function end(){
+$.innerHTML=`<h1>Résultat : ${score} / ${Q.length}</h1>
+${miss.length?`<div class="card"><b>À revoir</b>${miss.map(m=>`<p>${m[0]} → <b>${m[1]}</b></p>`).join("")}</div><button class="go" id="r">Refaire les erreurs</button>`:`<p>Parfait ! 🎉</p>`}
+<button class="opt" id="h">Retour au menu</button>`;
+h.onclick=home;if(window.r)r.onclick=()=>{Q=sh(miss);i=0;score=0;miss=[];ask()}}
+home();
+</script></body></html>

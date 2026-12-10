@@ -1,0 +1,815 @@
+<!doctype html><html lang="fr"><head><title>Connaître et transmettre — Cahier de cours</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Mise en page : colonne de lecture + sommaire latéral fixe ; titres en bleu de travail, citations en rouge, dates surlignées en jaune. */
+:root{
+  --bg:#f4f5f8; --surface:#ffffff; --ink:#1d2431; --muted:#5d6676; --rule:#d9dde6;
+  --title:#17315c; --band:#17315c; --band-ink:#f3f6fb; --h3:#0b6b73; --h4:#3a4a68;
+  --quote:#9e2230; --quote-bg:#fbeef0; --quote-rule:#c9414f;
+  --date-bg:#ffe28a; --date-ink:#463300;
+  --note-bg:#eef1f7;
+  --t-add:#0b6b73; --t-fix:#6a3fa0; --t-check:#b2470f; --t-ok:#2b7a3d;
+  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+    --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+    --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+    --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+    --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+  --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+  --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+  --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+  --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;padding:0;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+*{box-sizing:border-box}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--h3);outline-offset:2px}
+
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1000px){
+  .shell{grid-template-columns:20rem minmax(0,1fr);gap:0}
+}
+
+/* sommaire latéral */
+.side{display:none}
+@media (min-width:1000px){
+  .side{display:block;height:100%;overflow-y:auto;padding:1.5rem .75rem 1.5rem 24px;border-right:1px solid var(--rule);font-family:var(--f-head);font-size:1.02rem;scrollbar-width:thin}
+}
+.side .brand{font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);font-size:.95rem;margin-bottom:.6rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:.9rem;border-left:1px solid var(--rule);margin-left:.45rem;display:none}
+.toc li.open>ul{display:block}
+.toc .row{display:flex;align-items:flex-start;gap:.15rem}
+.toc a{text-decoration:none;color:var(--ink);padding:.18rem .4rem;border-radius:4px;line-height:1.3;display:block;flex:1;min-width:0}
+.toc a:hover{background:var(--note-bg)}
+.toc a.active{background:var(--band);color:var(--band-ink)}
+.toc li.l1>.row>a{font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--title);margin-top:.5rem}
+.toc li.l1>.row>a.active{color:var(--band-ink)}
+.toc li.l2>.row>a{font-weight:600}
+.toc li.l4>.row>a{font-size:.95em;color:var(--muted)}
+.tog{all:unset;cursor:pointer;width:1.3rem;height:1.5rem;flex:none;display:grid;place-items:center;color:var(--muted)}
+.tog::before{content:"";width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.toc li.open>.row>.tog::before{transform:rotate(45deg)}
+.toc li:not(.hk)>.row{padding-left:1.3rem}
+
+/* barre mobile */
+.bar{flex:none;z-index:20;display:flex;gap:.7rem;align-items:center;background:var(--bg);border-bottom:1px solid var(--rule);padding:.55rem 16px;font-family:var(--f-head)}
+.bar button{all:unset;cursor:pointer;background:var(--band);color:var(--band-ink);padding:.3rem .8rem;border-radius:5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem}
+.bar .cur{color:var(--muted);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1000px){.bar{display:none}}
+.drawer{position:fixed;inset:0;z-index:30;display:none;background:rgba(10,14,22,.55)}
+.drawer.on{display:block}
+.drawer .panel{position:absolute;inset:0 auto 0 0;width:min(88vw,24rem);background:var(--surface);overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));padding-top:calc(1rem + env(safe-area-inset-top,0px));font-family:var(--f-head);font-size:1.08rem}
+.drawer .close{all:unset;cursor:pointer;float:right;font-family:var(--f-head);font-weight:600;color:var(--muted);padding:.2rem .5rem}
+
+/* contenu */
+main{min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding-block:1.5rem 5rem;padding-inline:16px}
+.doc{max-width:52rem;margin-inline:auto}
+@media (min-width:1000px){main{padding-inline:40px}}
+.cover{background:var(--band);color:var(--band-ink);padding:clamp(1.6rem,5vw,3.2rem);border-radius:6px;margin-bottom:2.2rem}
+.cover .kick{font-family:var(--f-head);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;opacity:.8}
+.cover h1{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:clamp(2.6rem,9vw,5rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:.6rem 0 .8rem;text-wrap:balance}
+.cover .sub{font-family:var(--f-head);font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:500;line-height:1.2;text-wrap:balance}
+.cover .span{display:inline-block;margin-top:1.2rem;font-family:var(--f-head);font-weight:700;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:.04em;background:var(--date-bg);color:var(--date-ink);padding:.05em .45em;border-radius:3px}
+.cover .meta{margin-top:1.4rem;font-size:.95rem;line-height:1.5;opacity:.9;display:grid;gap:.15rem}
+
+.sommaire{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.2rem 1.4rem 1.4rem;margin-bottom:2.2rem}
+.sommaire h2.stitle{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--title);margin-bottom:.2rem}
+.sommaire .hint{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+.sommaire ul{list-style:none;margin:0;padding:0}
+.sommaire ul ul{padding-left:1.1rem}
+.sommaire li{margin:0}
+.sommaire a{display:block;text-decoration:none;padding:.12rem 0;line-height:1.35;font-size:.98rem;text-wrap:pretty}
+.sommaire a:hover{color:var(--quote);text-decoration:underline}
+.sommaire li.l1>.row>a{font-family:var(--f-head);font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--title);margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.5rem}
+.sommaire>ul>li:first-child>.row>a{border-top:0;margin-top:.2rem}
+.sommaire li.l2>.row>a{font-family:var(--f-head);font-weight:600;font-size:1.1rem;margin-top:.15rem}
+.sommaire li.l3>.row>a{color:var(--h3);font-size:.95rem}
+
+h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:4.2rem;font-family:var(--f-head);text-wrap:balance;line-height:1.12}
+@media (min-width:1000px){h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:1.5rem}}
+h1.h1{background:var(--band);color:var(--band-ink);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.7rem,4.6vw,2.5rem);padding:.55em .7em;border-radius:5px;margin:3.4rem 0 1.2rem}
+h1.h1+h1.h1{margin-top:-.6rem;background:transparent;color:var(--title);padding:0 0 .4em;border-bottom:2px solid var(--title);border-radius:0;font-size:clamp(1.4rem,3.6vw,1.9rem)}
+h2.h2{color:var(--title);font-weight:700;font-size:clamp(1.55rem,3.6vw,2.05rem);margin:2.8rem 0 .9rem;padding-bottom:.25em;border-bottom:3px solid var(--title)}
+h3.h3{color:var(--h3);font-weight:700;font-size:clamp(1.3rem,3vw,1.6rem);margin:2.1rem 0 .6rem}
+h4.h4{color:var(--h4);font-weight:600;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;margin:1.6rem 0 .3rem}
+h4.h4::before{content:"";display:inline-block;width:.55em;height:.55em;background:var(--quote-rule);margin-right:.55em;border-radius:1px;vertical-align:.05em}
+main p,main li{max-width:68ch;text-wrap:pretty}
+main p{margin:.75rem 0}
+main ul{margin:.6rem 0 1rem;padding-left:1.25rem}
+main li{margin:.4rem 0}
+main li::marker{color:var(--quote-rule)}
+main li.grp{list-style:none;margin-left:-1.25rem;margin-top:1.1rem;font-family:var(--f-head);font-size:1.15rem}
+strong{font-weight:600}
+
+.date{background:var(--date-bg);color:var(--date-ink);padding:0 .28em;border-radius:3px;font-weight:600;white-space:nowrap;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.iq{color:var(--quote)}
+
+figure.cite{margin:1.5rem 0;max-width:62ch;background:var(--quote-bg);border-left:4px solid var(--quote-rule);border-radius:0 6px 6px 0;padding:.9rem 1.2rem}
+figure.cite blockquote{margin:0;color:var(--quote);font-style:italic;font-size:1.06rem}
+figure.cite blockquote p{margin:.4rem 0;max-width:none}
+figure.cite figcaption{margin-top:.55rem;font-family:var(--f-head);font-size:.98rem;letter-spacing:.04em;color:var(--muted);text-transform:none;line-height:1.35}
+figure.cite figcaption::before{content:"— ";color:var(--quote-rule)}
+aside.note{max-width:68ch;margin:1rem 0;background:var(--note-bg);border-radius:6px;padding:.7rem 1rem;color:var(--muted);font-style:italic;font-size:.98rem}
+
+.tag{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .2em;border-radius:50%;font-size:.78em;font-style:normal;font-weight:700;border:1.5px solid currentColor;vertical-align:.08em;line-height:1;cursor:help}
+.tag.add{color:var(--t-add)}.tag.fix{color:var(--t-fix)}.tag.check{color:var(--t-check)}.tag.ok{color:var(--t-ok)}
+
+.tbl{overflow-x:auto;margin:1.2rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+th{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;text-align:left;background:var(--band);color:var(--band-ink);padding:.55rem .8rem;white-space:nowrap}
+td{padding:.5rem .8rem;border-top:1px solid var(--rule);vertical-align:top;min-width:9rem}
+tbody tr:nth-child(even){background:var(--note-bg)}
+
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;all:unset;cursor:pointer;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--band);color:var(--band-ink);font-family:var(--f-head);font-weight:700;padding:.45rem .8rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:.95rem;letter-spacing:.04em}
+.totop[hidden]{display:none!important}
+</style>
+
+<style>
+/* Ajouts propres au chapitre 3 : remarques de vérification et compléments des livres */
+.vf{color:var(--muted);font-style:italic;font-size:.9em}
+.vf .tag{margin-right:.2em;font-style:normal;cursor:default}
+li.comp{list-style:none;margin-left:-1.25rem;margin-top:.9rem;padding:.6rem .95rem;max-width:68ch;background:var(--note-bg);border-left:4px solid var(--t-add);border-radius:0 6px 6px 0}
+li.comp::marker{content:""}
+.clab{font-family:var(--f-head);font-weight:700;letter-spacing:.03em;color:var(--t-add)}
+.clab .tag{cursor:default}
+td .tag{cursor:default}
+</style><style>
+main ol{margin:.6rem 0 1rem;padding-left:1.4rem}main ol li::marker{color:var(--quote-rule)}
+h1 .iq,h2 .iq,h3 .iq{color:inherit}
+aside.note.m{font-style:normal;color:var(--ink);border-left:4px solid var(--h3);max-width:none}
+aside.note.m p{margin:.5rem 0;max-width:none}
+details{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.5rem .9rem;margin:.6rem 0;max-width:68ch}
+summary{cursor:pointer;font-family:var(--f-head);font-weight:600;font-size:1.1rem;color:var(--title)}
+.tbl table{min-width:38rem}
+</style></head><body>
+<div class="app">
+<div class="bar"><button type="button" id="openToc" aria-haspopup="dialog">☰ Sommaire</button><span class="cur" id="curSec"></span></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Sommaire"><div class="panel"><button class="close" type="button" id="closeToc">Fermer ✕</button><div class="brand" style="font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin-bottom:.6rem">Sommaire</div><nav class="toc" id="tocDrawer"><ul><li class="l1"><div class="row"><a href="#avertissement-sur-les-sources" data-id="avertissement-sur-les-sources">Avertissement sur les sources</a></div></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#introduction" data-id="introduction">Introduction</a></div><ul><li class="l2"><div class="row"><a href="#reperes-chronologiques" data-id="reperes-chronologiques">Repères chronologiques</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#la-constitution-des-connaissances" data-id="la-constitution-des-connaissances">La constitution des connaissances</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-sources" data-id="les-sources">Les sources</a></div><ul><li class="l3"><div class="row"><a href="#tradition-et-exemples" data-id="tradition-et-exemples">Tradition et exemples</a></div></li><li class="l3"><div class="row"><a href="#figures-dautorite" data-id="figures-dautorite">Figures d’autorité</a></div></li><li class="l3"><div class="row"><a href="#experience-observation-temoignage" data-id="experience-observation-temoignage">Expérience, observation, témoignage</a></div></li><li class="l3"><div class="row"><a href="#etude-de-cas-la-vertu-senseigne-t-elle" data-id="etude-de-cas-la-vertu-senseigne-t-elle">Étude de cas : la vertu s’enseigne-t-elle ?</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-methodes" data-id="les-methodes">Les méthodes</a></div><ul><li class="l3"><div class="row"><a href="#collecter-abreger" data-id="collecter-abreger">Collecter, abréger</a></div></li><li class="l3"><div class="row"><a href="#innover-imiter-critiquer" data-id="innover-imiter-critiquer">Innover, imiter, critiquer</a></div></li><li class="l3"><div class="row"><a href="#comparaison-et-analogie" data-id="comparaison-et-analogie">Comparaison et analogie</a></div></li><li class="l3"><div class="row"><a href="#la-maieutique" data-id="la-maieutique">La maïeutique</a></div></li><li class="l3"><div class="row"><a href="#texte-a-commenter-le-carre-du-menon" data-id="texte-a-commenter-le-carre-du-menon">Texte à commenter : le carré du Ménon</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-champs-de-connaissance" data-id="les-champs-de-connaissance">Les champs de connaissance</a></div><ul><li class="l3"><div class="row"><a href="#savoirs-speculatifs-et-pratiques" data-id="savoirs-speculatifs-et-pratiques">Savoirs spéculatifs et pratiques</a></div></li><li class="l3"><div class="row"><a href="#erudition-et-encyclopedisme" data-id="erudition-et-encyclopedisme">Érudition et encyclopédisme</a></div></li><li class="l3"><div class="row"><a href="#genres-disciplines-hierarchies" data-id="genres-disciplines-hierarchies">Genres, disciplines, hiérarchies</a></div></li><li class="l3"><div class="row"><a href="#causalite-mythe-etiologie" data-id="causalite-mythe-etiologie">Causalité, mythe, étiologie</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#trois-savoirs-specialises" data-id="trois-savoirs-specialises">Trois savoirs spécialisés</a></div><ul><li class="l3"><div class="row"><a href="#la-medecine" data-id="la-medecine">La médecine</a></div></li><li class="l3"><div class="row"><a href="#le-droit" data-id="le-droit">Le droit</a></div></li><li class="l3"><div class="row"><a href="#lhistoire" data-id="lhistoire">L’histoire</a></div></li></ul></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#la-transmission-des-connaissances" data-id="la-transmission-des-connaissances">La transmission des connaissances</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-supports-oral-ecrit-images" data-id="les-supports-oral-ecrit-images">Les supports : oral, écrit, images</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-phedre" data-id="texte-a-commenter-le-phedre">Texte à commenter : le Phèdre</a></div></li><li class="l3"><div class="row"><a href="#lire-digerer-ecrire" data-id="lire-digerer-ecrire">Lire, digérer, écrire</a></div></li><li class="l3"><div class="row"><a href="#traduire-pour-transmettre" data-id="traduire-pour-transmettre">Traduire pour transmettre</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-lieux" data-id="les-lieux">Les lieux</a></div><ul><li class="l3"><div class="row"><a href="#pratiques-de-lecture-et-de-travail" data-id="pratiques-de-lecture-et-de-travail">Pratiques de lecture et de travail</a></div></li><li class="l3"><div class="row"><a href="#la-diffusion-echappe-a-lauteur" data-id="la-diffusion-echappe-a-lauteur">La diffusion échappe à l’auteur</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-acteurs" data-id="les-acteurs">Les acteurs</a></div><ul><li class="l3"><div class="row"><a href="#le-maitre-en-question" data-id="le-maitre-en-question">Le maître en question</a></div></li><li class="l3"><div class="row"><a href="#femmes-savantes-et-transmettrices" data-id="femmes-savantes-et-transmettrices">Femmes savantes et transmettrices</a></div></li><li class="l3"><div class="row"><a href="#esclaves-et-affranchis" data-id="esclaves-et-affranchis">Esclaves et affranchis</a></div></li></ul></li><li class="l2"><div class="row"><a href="#lintransmissible" data-id="lintransmissible">L’intransmissible</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-formes-litteraires-du-savoir" data-id="les-formes-litteraires-du-savoir">Les formes littéraires du savoir</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-miel-de-lucrece" data-id="texte-a-commenter-le-miel-de-lucrece">Texte à commenter : le miel de Lucrèce</a></div></li></ul></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#education-et-instruction" data-id="education-et-instruction">Éducation et instruction</a></div><ul><li class="l2"><div class="row"><a href="#education-grecque-et-education-romaine-vue-comparee" data-id="education-grecque-et-education-romaine-vue-comparee">Éducation grecque et éducation romaine : vue comparée</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#lecole" data-id="lecole">L’école</a></div><ul><li class="l3"><div class="row"><a href="#peut-on-appeler-ces-etudes-liberales" data-id="peut-on-appeler-ces-etudes-liberales">Peut-on appeler ces études « libérales » ?</a></div></li><li class="l3"><div class="row"><a href="#une-ecole-financee-par-la-communaute" data-id="une-ecole-financee-par-la-communaute">Une école financée par la communauté</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-modes-deducation" data-id="les-modes-deducation">Les modes d’éducation</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-relations-dapprentissage" data-id="les-relations-dapprentissage">Les relations d’apprentissage</a></div><ul><li class="l3"><div class="row"><a href="#choisir-la-culture" data-id="choisir-la-culture">Choisir la culture</a></div></li></ul></li><li class="l2"><div class="row"><a href="#education-et-civilisation" data-id="education-et-civilisation">Éducation et civilisation</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#conclusion-et-axes-de-dissertation" data-id="conclusion-et-axes-de-dissertation">Conclusion et axes de dissertation</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#sujets-dentrainement" data-id="sujets-dentrainement">Sujets d’entraînement</a></div><ul><li class="l3"><div class="row"><a href="#sujet-1-transmettre-est-ce-seulement-conserver" data-id="sujet-1-transmettre-est-ce-seulement-conserver">Sujet 1 : « Transmettre, est-ce seulement conserver ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-2-le-savoir-peut-il-senseigner" data-id="sujet-2-le-savoir-peut-il-senseigner">Sujet 2 : « Le savoir peut-il s’enseigner ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-3-leducation-fait-elle-lhomme-civilise" data-id="sujet-3-leducation-fait-elle-lhomme-civilise">Sujet 3 : « L’éducation fait-elle l’homme civilisé ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque" data-id="sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque">Sujet 4 : « Rome a-t-elle seulement imité l’éducation grecque ? »</a></div></li></ul></li><li class="l2"><div class="row"><a href="#introduction-redigee-sujet-1" data-id="introduction-redigee-sujet-1">Introduction rédigée (sujet 1)</a></div></li><li class="l2"><div class="row"><a href="#autoevaluation" data-id="autoevaluation">Autoévaluation</a></div></li><li class="l2"><div class="row"><a href="#lexique" data-id="lexique">Lexique</a></div></li></ul></li><li class="l1"><div class="row"><a href="#ouvrages-a-consulter-par-priorite" data-id="ouvrages-a-consulter-par-priorite">Ouvrages à consulter, par priorité</a></div></li></ul></nav></div></div>
+<div class="shell">
+<aside class="side" aria-label="Sommaire"><div class="brand">Sommaire</div><nav class="toc" id="tocSide"><ul><li class="l1"><div class="row"><a href="#avertissement-sur-les-sources" data-id="avertissement-sur-les-sources">Avertissement sur les sources</a></div></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#introduction" data-id="introduction">Introduction</a></div><ul><li class="l2"><div class="row"><a href="#reperes-chronologiques" data-id="reperes-chronologiques">Repères chronologiques</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#la-constitution-des-connaissances" data-id="la-constitution-des-connaissances">La constitution des connaissances</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-sources" data-id="les-sources">Les sources</a></div><ul><li class="l3"><div class="row"><a href="#tradition-et-exemples" data-id="tradition-et-exemples">Tradition et exemples</a></div></li><li class="l3"><div class="row"><a href="#figures-dautorite" data-id="figures-dautorite">Figures d’autorité</a></div></li><li class="l3"><div class="row"><a href="#experience-observation-temoignage" data-id="experience-observation-temoignage">Expérience, observation, témoignage</a></div></li><li class="l3"><div class="row"><a href="#etude-de-cas-la-vertu-senseigne-t-elle" data-id="etude-de-cas-la-vertu-senseigne-t-elle">Étude de cas : la vertu s’enseigne-t-elle ?</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-methodes" data-id="les-methodes">Les méthodes</a></div><ul><li class="l3"><div class="row"><a href="#collecter-abreger" data-id="collecter-abreger">Collecter, abréger</a></div></li><li class="l3"><div class="row"><a href="#innover-imiter-critiquer" data-id="innover-imiter-critiquer">Innover, imiter, critiquer</a></div></li><li class="l3"><div class="row"><a href="#comparaison-et-analogie" data-id="comparaison-et-analogie">Comparaison et analogie</a></div></li><li class="l3"><div class="row"><a href="#la-maieutique" data-id="la-maieutique">La maïeutique</a></div></li><li class="l3"><div class="row"><a href="#texte-a-commenter-le-carre-du-menon" data-id="texte-a-commenter-le-carre-du-menon">Texte à commenter : le carré du Ménon</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-champs-de-connaissance" data-id="les-champs-de-connaissance">Les champs de connaissance</a></div><ul><li class="l3"><div class="row"><a href="#savoirs-speculatifs-et-pratiques" data-id="savoirs-speculatifs-et-pratiques">Savoirs spéculatifs et pratiques</a></div></li><li class="l3"><div class="row"><a href="#erudition-et-encyclopedisme" data-id="erudition-et-encyclopedisme">Érudition et encyclopédisme</a></div></li><li class="l3"><div class="row"><a href="#genres-disciplines-hierarchies" data-id="genres-disciplines-hierarchies">Genres, disciplines, hiérarchies</a></div></li><li class="l3"><div class="row"><a href="#causalite-mythe-etiologie" data-id="causalite-mythe-etiologie">Causalité, mythe, étiologie</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#trois-savoirs-specialises" data-id="trois-savoirs-specialises">Trois savoirs spécialisés</a></div><ul><li class="l3"><div class="row"><a href="#la-medecine" data-id="la-medecine">La médecine</a></div></li><li class="l3"><div class="row"><a href="#le-droit" data-id="le-droit">Le droit</a></div></li><li class="l3"><div class="row"><a href="#lhistoire" data-id="lhistoire">L’histoire</a></div></li></ul></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#la-transmission-des-connaissances" data-id="la-transmission-des-connaissances">La transmission des connaissances</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-supports-oral-ecrit-images" data-id="les-supports-oral-ecrit-images">Les supports : oral, écrit, images</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-phedre" data-id="texte-a-commenter-le-phedre">Texte à commenter : le Phèdre</a></div></li><li class="l3"><div class="row"><a href="#lire-digerer-ecrire" data-id="lire-digerer-ecrire">Lire, digérer, écrire</a></div></li><li class="l3"><div class="row"><a href="#traduire-pour-transmettre" data-id="traduire-pour-transmettre">Traduire pour transmettre</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-lieux" data-id="les-lieux">Les lieux</a></div><ul><li class="l3"><div class="row"><a href="#pratiques-de-lecture-et-de-travail" data-id="pratiques-de-lecture-et-de-travail">Pratiques de lecture et de travail</a></div></li><li class="l3"><div class="row"><a href="#la-diffusion-echappe-a-lauteur" data-id="la-diffusion-echappe-a-lauteur">La diffusion échappe à l’auteur</a></div></li></ul></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-acteurs" data-id="les-acteurs">Les acteurs</a></div><ul><li class="l3"><div class="row"><a href="#le-maitre-en-question" data-id="le-maitre-en-question">Le maître en question</a></div></li><li class="l3"><div class="row"><a href="#femmes-savantes-et-transmettrices" data-id="femmes-savantes-et-transmettrices">Femmes savantes et transmettrices</a></div></li><li class="l3"><div class="row"><a href="#esclaves-et-affranchis" data-id="esclaves-et-affranchis">Esclaves et affranchis</a></div></li></ul></li><li class="l2"><div class="row"><a href="#lintransmissible" data-id="lintransmissible">L’intransmissible</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-formes-litteraires-du-savoir" data-id="les-formes-litteraires-du-savoir">Les formes littéraires du savoir</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-miel-de-lucrece" data-id="texte-a-commenter-le-miel-de-lucrece">Texte à commenter : le miel de Lucrèce</a></div></li></ul></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#education-et-instruction" data-id="education-et-instruction">Éducation et instruction</a></div><ul><li class="l2"><div class="row"><a href="#education-grecque-et-education-romaine-vue-comparee" data-id="education-grecque-et-education-romaine-vue-comparee">Éducation grecque et éducation romaine : vue comparée</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#lecole" data-id="lecole">L’école</a></div><ul><li class="l3"><div class="row"><a href="#peut-on-appeler-ces-etudes-liberales" data-id="peut-on-appeler-ces-etudes-liberales">Peut-on appeler ces études « libérales » ?</a></div></li><li class="l3"><div class="row"><a href="#une-ecole-financee-par-la-communaute" data-id="une-ecole-financee-par-la-communaute">Une école financée par la communauté</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-modes-deducation" data-id="les-modes-deducation">Les modes d’éducation</a></div></li><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#les-relations-dapprentissage" data-id="les-relations-dapprentissage">Les relations d’apprentissage</a></div><ul><li class="l3"><div class="row"><a href="#choisir-la-culture" data-id="choisir-la-culture">Choisir la culture</a></div></li></ul></li><li class="l2"><div class="row"><a href="#education-et-civilisation" data-id="education-et-civilisation">Éducation et civilisation</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#conclusion-et-axes-de-dissertation" data-id="conclusion-et-axes-de-dissertation">Conclusion et axes de dissertation</a></div><ul><li class="l2 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#sujets-dentrainement" data-id="sujets-dentrainement">Sujets d’entraînement</a></div><ul><li class="l3"><div class="row"><a href="#sujet-1-transmettre-est-ce-seulement-conserver" data-id="sujet-1-transmettre-est-ce-seulement-conserver">Sujet 1 : « Transmettre, est-ce seulement conserver ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-2-le-savoir-peut-il-senseigner" data-id="sujet-2-le-savoir-peut-il-senseigner">Sujet 2 : « Le savoir peut-il s’enseigner ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-3-leducation-fait-elle-lhomme-civilise" data-id="sujet-3-leducation-fait-elle-lhomme-civilise">Sujet 3 : « L’éducation fait-elle l’homme civilisé ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque" data-id="sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque">Sujet 4 : « Rome a-t-elle seulement imité l’éducation grecque ? »</a></div></li></ul></li><li class="l2"><div class="row"><a href="#introduction-redigee-sujet-1" data-id="introduction-redigee-sujet-1">Introduction rédigée (sujet 1)</a></div></li><li class="l2"><div class="row"><a href="#autoevaluation" data-id="autoevaluation">Autoévaluation</a></div></li><li class="l2"><div class="row"><a href="#lexique" data-id="lexique">Lexique</a></div></li></ul></li><li class="l1"><div class="row"><a href="#ouvrages-a-consulter-par-priorite" data-id="ouvrages-a-consulter-par-priorite">Ouvrages à consulter, par priorité</a></div></li></ul></nav></aside>
+<main id="top"><div class="doc">
+<header class="cover"><div class="kick">Cours de culture antique</div><h1>Connaître et transmettre</h1><div class="sub">Dans le monde grec et romain · éducation grecque et romaine comparée</div><div class="span">IVe s. av. J.-C. – VIe s. apr. J.-C.</div><div class="meta"><span>Plan suivant la lettre de cadrage 2028</span><span>Encadrés d’après H.-I. Marrou, Histoire de l’éducation dans l’Antiquité</span></div></header>
+<nav class="sommaire" aria-label="Sommaire détaillé"><h2 class="stitle">Sommaire détaillé</h2><p class="hint">Touche un titre pour aller directement à la section.</p><ul><li class="l1"><div class="row"><a href="#avertissement-sur-les-sources" data-id="avertissement-sur-les-sources">Avertissement sur les sources</a></div></li><li class="l1"><div class="row"><a href="#introduction" data-id="introduction">Introduction</a></div><ul><li class="l2"><div class="row"><a href="#reperes-chronologiques" data-id="reperes-chronologiques">Repères chronologiques</a></div></li></ul></li><li class="l1"><div class="row"><a href="#la-constitution-des-connaissances" data-id="la-constitution-des-connaissances">La constitution des connaissances</a></div><ul><li class="l2"><div class="row"><a href="#les-sources" data-id="les-sources">Les sources</a></div><ul><li class="l3"><div class="row"><a href="#tradition-et-exemples" data-id="tradition-et-exemples">Tradition et exemples</a></div></li><li class="l3"><div class="row"><a href="#figures-dautorite" data-id="figures-dautorite">Figures d’autorité</a></div></li><li class="l3"><div class="row"><a href="#experience-observation-temoignage" data-id="experience-observation-temoignage">Expérience, observation, témoignage</a></div></li><li class="l3"><div class="row"><a href="#etude-de-cas-la-vertu-senseigne-t-elle" data-id="etude-de-cas-la-vertu-senseigne-t-elle">Étude de cas : la vertu s’enseigne-t-elle ?</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-methodes" data-id="les-methodes">Les méthodes</a></div><ul><li class="l3"><div class="row"><a href="#collecter-abreger" data-id="collecter-abreger">Collecter, abréger</a></div></li><li class="l3"><div class="row"><a href="#innover-imiter-critiquer" data-id="innover-imiter-critiquer">Innover, imiter, critiquer</a></div></li><li class="l3"><div class="row"><a href="#comparaison-et-analogie" data-id="comparaison-et-analogie">Comparaison et analogie</a></div></li><li class="l3"><div class="row"><a href="#la-maieutique" data-id="la-maieutique">La maïeutique</a></div></li><li class="l3"><div class="row"><a href="#texte-a-commenter-le-carre-du-menon" data-id="texte-a-commenter-le-carre-du-menon">Texte à commenter : le carré du Ménon</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-champs-de-connaissance" data-id="les-champs-de-connaissance">Les champs de connaissance</a></div><ul><li class="l3"><div class="row"><a href="#savoirs-speculatifs-et-pratiques" data-id="savoirs-speculatifs-et-pratiques">Savoirs spéculatifs et pratiques</a></div></li><li class="l3"><div class="row"><a href="#erudition-et-encyclopedisme" data-id="erudition-et-encyclopedisme">Érudition et encyclopédisme</a></div></li><li class="l3"><div class="row"><a href="#genres-disciplines-hierarchies" data-id="genres-disciplines-hierarchies">Genres, disciplines, hiérarchies</a></div></li><li class="l3"><div class="row"><a href="#causalite-mythe-etiologie" data-id="causalite-mythe-etiologie">Causalité, mythe, étiologie</a></div></li></ul></li><li class="l2"><div class="row"><a href="#trois-savoirs-specialises" data-id="trois-savoirs-specialises">Trois savoirs spécialisés</a></div><ul><li class="l3"><div class="row"><a href="#la-medecine" data-id="la-medecine">La médecine</a></div></li><li class="l3"><div class="row"><a href="#le-droit" data-id="le-droit">Le droit</a></div></li><li class="l3"><div class="row"><a href="#lhistoire" data-id="lhistoire">L’histoire</a></div></li></ul></li></ul></li><li class="l1"><div class="row"><a href="#la-transmission-des-connaissances" data-id="la-transmission-des-connaissances">La transmission des connaissances</a></div><ul><li class="l2"><div class="row"><a href="#les-supports-oral-ecrit-images" data-id="les-supports-oral-ecrit-images">Les supports : oral, écrit, images</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-phedre" data-id="texte-a-commenter-le-phedre">Texte à commenter : le Phèdre</a></div></li><li class="l3"><div class="row"><a href="#lire-digerer-ecrire" data-id="lire-digerer-ecrire">Lire, digérer, écrire</a></div></li><li class="l3"><div class="row"><a href="#traduire-pour-transmettre" data-id="traduire-pour-transmettre">Traduire pour transmettre</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-lieux" data-id="les-lieux">Les lieux</a></div><ul><li class="l3"><div class="row"><a href="#pratiques-de-lecture-et-de-travail" data-id="pratiques-de-lecture-et-de-travail">Pratiques de lecture et de travail</a></div></li><li class="l3"><div class="row"><a href="#la-diffusion-echappe-a-lauteur" data-id="la-diffusion-echappe-a-lauteur">La diffusion échappe à l’auteur</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-acteurs" data-id="les-acteurs">Les acteurs</a></div><ul><li class="l3"><div class="row"><a href="#le-maitre-en-question" data-id="le-maitre-en-question">Le maître en question</a></div></li><li class="l3"><div class="row"><a href="#femmes-savantes-et-transmettrices" data-id="femmes-savantes-et-transmettrices">Femmes savantes et transmettrices</a></div></li><li class="l3"><div class="row"><a href="#esclaves-et-affranchis" data-id="esclaves-et-affranchis">Esclaves et affranchis</a></div></li></ul></li><li class="l2"><div class="row"><a href="#lintransmissible" data-id="lintransmissible">L’intransmissible</a></div></li><li class="l2"><div class="row"><a href="#les-formes-litteraires-du-savoir" data-id="les-formes-litteraires-du-savoir">Les formes littéraires du savoir</a></div><ul><li class="l3"><div class="row"><a href="#texte-a-commenter-le-miel-de-lucrece" data-id="texte-a-commenter-le-miel-de-lucrece">Texte à commenter : le miel de Lucrèce</a></div></li></ul></li></ul></li><li class="l1"><div class="row"><a href="#education-et-instruction" data-id="education-et-instruction">Éducation et instruction</a></div><ul><li class="l2"><div class="row"><a href="#education-grecque-et-education-romaine-vue-comparee" data-id="education-grecque-et-education-romaine-vue-comparee">Éducation grecque et éducation romaine : vue comparée</a></div></li><li class="l2"><div class="row"><a href="#lecole" data-id="lecole">L’école</a></div><ul><li class="l3"><div class="row"><a href="#peut-on-appeler-ces-etudes-liberales" data-id="peut-on-appeler-ces-etudes-liberales">Peut-on appeler ces études « libérales » ?</a></div></li><li class="l3"><div class="row"><a href="#une-ecole-financee-par-la-communaute" data-id="une-ecole-financee-par-la-communaute">Une école financée par la communauté</a></div></li></ul></li><li class="l2"><div class="row"><a href="#les-modes-deducation" data-id="les-modes-deducation">Les modes d’éducation</a></div></li><li class="l2"><div class="row"><a href="#les-relations-dapprentissage" data-id="les-relations-dapprentissage">Les relations d’apprentissage</a></div><ul><li class="l3"><div class="row"><a href="#choisir-la-culture" data-id="choisir-la-culture">Choisir la culture</a></div></li></ul></li><li class="l2"><div class="row"><a href="#education-et-civilisation" data-id="education-et-civilisation">Éducation et civilisation</a></div></li></ul></li><li class="l1"><div class="row"><a href="#conclusion-et-axes-de-dissertation" data-id="conclusion-et-axes-de-dissertation">Conclusion et axes de dissertation</a></div><ul><li class="l2"><div class="row"><a href="#sujets-dentrainement" data-id="sujets-dentrainement">Sujets d’entraînement</a></div><ul><li class="l3"><div class="row"><a href="#sujet-1-transmettre-est-ce-seulement-conserver" data-id="sujet-1-transmettre-est-ce-seulement-conserver">Sujet 1 : « Transmettre, est-ce seulement conserver ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-2-le-savoir-peut-il-senseigner" data-id="sujet-2-le-savoir-peut-il-senseigner">Sujet 2 : « Le savoir peut-il s’enseigner ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-3-leducation-fait-elle-lhomme-civilise" data-id="sujet-3-leducation-fait-elle-lhomme-civilise">Sujet 3 : « L’éducation fait-elle l’homme civilisé ? »</a></div></li><li class="l3"><div class="row"><a href="#sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque" data-id="sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque">Sujet 4 : « Rome a-t-elle seulement imité l’éducation grecque ? »</a></div></li></ul></li><li class="l2"><div class="row"><a href="#introduction-redigee-sujet-1" data-id="introduction-redigee-sujet-1">Introduction rédigée (sujet 1)</a></div></li><li class="l2"><div class="row"><a href="#autoevaluation" data-id="autoevaluation">Autoévaluation</a></div></li><li class="l2"><div class="row"><a href="#lexique" data-id="lexique">Lexique</a></div></li></ul></li><li class="l1"><div class="row"><a href="#ouvrages-a-consulter-par-priorite" data-id="ouvrages-a-consulter-par-priorite">Ouvrages à consulter, par priorité</a></div></li></ul></nav>
+
+<h1 id="avertissement-sur-les-sources" class="h1">Avertissement sur les sources</h1>
+<p>Le plan suit la lettre de cadrage 2028. Les faits sont rattachés à
+des textes antiques, dont les références sont données de mémoire et
+doivent être vérifiées avant d’être citées en copie. Les traductions sont personnelles (aucune édition publiée n’est suivie) ; les problématisations et les rapprochements relèvent d’une interprétation, à confronter aux ouvrages cités. Le symbole <span class="tag check" title="À vérifier">⚠</span> signale un point à vérifier. Les trois parties intègrent H.-I. Marrou (encadrés), cité d’après l’édition numérique, par titre de section faute de pagination.</p>
+<h1 id="introduction" class="h1">Introduction</h1>
+<p>La
+<em>Métaphysique</em> s’ouvre sur ce postulat : <span class="iq">« Πάντες ἄνθρωποι τοῦ
+εἰδέναι ὀρέγονται φύσει »</span>, <span class="iq">« tous les hommes désirent par nature savoir
+»</span> (Aristote, <em>Métaphysique</em> A, 980a, <span class="date">IVe s. av. J.-C.</span>). Aristote
+ajoute que la capacité d’enseigner est le signe du savoir (981b).
+Connaître et transmettre ne se succèdent donc pas simplement : la
+transmission éprouve la connaissance et la transforme. Sénèque le
+formule ainsi : <span class="iq">« homines dum docent discunt »</span>, <span class="iq">« les hommes apprennent
+en enseignant »</span> (Sénèque, <em>Lettres à Lucilius</em>, 7, 8, vers
+63-64).</p>
+<p><strong>Problématique.</strong> La transmission antique est-elle la
+conservation d’un héritage autorisé, ou le lieu même où le savoir se
+critique et se renouvelle ?</p>
+<h2 id="reperes-chronologiques" class="h2">Repères chronologiques</h2>
+<ul><li><span class="date">Vers 387 av. J.-C.</span> : Platon fonde l’Académie ; vers 335, Aristote enseigne au Lycée.</li><li><span class="date">Début du IIIe s. av. J.-C.</span> : essor du Musée et de la bibliothèque d’Alexandrie.</li><li><span class="date">161 av. J.-C.</span> : mesure contre les philosophes et les rhéteurs à Rome (Suétone, <em>Grammairiens et rhéteurs</em>, 25).</li><li><span class="date">155 av. J.-C.</span> : ambassade des philosophes athéniens, dont Carnéade, à Rome.</li><li><span class="date">92 av. J.-C.</span> : les censeurs blâment les rhéteurs latins (<em>ibid.</em>).</li><li><span class="date">Ier s. apr. J.-C.</span> : Vespasien rémunère des rhéteurs sur le Trésor (Suétone, <em>Vespasien</em>, 18).</li><li><span class="date">362</span> : mesure scolaire de Julien contre les maîtres chrétiens (interdiction faite aux chrétiens d’enseigner les auteurs païens).</li><li><span class="date">529</span> : fin de l’enseignement philosophique à Athènes sous Justinien (fermeture de l’école de philosophie).</li></ul>
+<h1 id="la-constitution-des-connaissances" class="h1">La constitution des connaissances</h1>
+<h2 id="les-sources" class="h2">Les sources</h2>
+<h3 id="tradition-et-exemples" class="h3">Tradition et exemples</h3>
+<p>À Rome, la coutume des ancêtres (<em>mos maiorum</em>) fonde la norme
+: <span class="iq">« moribus antiquis res stat Romana uirisque »</span>, <span class="iq">« l’État romain repose
+sur les mœurs antiques et sur ses grands hommes »</span> (Ennius, cité par
+Cicéron, <em>République</em>, V, 1, vers 54-<span class="date">51 av. J.-C.</span>). L’autorité
+(<em>auctoritas</em>) de l’<em>auctor</em>, garant d’un dire, s’incarne
+dans des <em>exempla</em> (exemples tirés de l’histoire, proposés comme modèles moraux). Quintilien exige de l’orateur une ample
+provision d’exemples (<em>Institution oratoire</em>, XII, 4). Tite-Live
+y voit des leçons à imiter ou à fuir (préface, 10).</p>
+<h3 id="figures-dautorite" class="h3">Figures d’autorité</h3>
+<p>Homère est l’éducateur par excellence : <span class="iq">« τὴν Ἑλλάδα
+πεπαίδευκεν οὗτος ὁ ποιητής »</span>, <span class="iq">« ce poète a éduqué la Grèce »</span> (Platon,
+<em>République</em>, X, 606e, <span class="date">IVe s. av. J.-C.</span>). Platon rapporte cette
+opinion pour la contester. Xénophane constatait déjà que tous avaient
+appris d’après Homère (fr. B10 DK : fragment 10 de la section B, citations directes, dans le recueil de Diels-Kranz, référence pour les présocratiques), tout en critiquant ses dieux
+(B11).</p>
+<p>Les Muses garantissent un savoir qui excède l’expérience humaine
+(<em>Iliade</em>, II, 484-486), mais préviennent Hésiode qu’elles savent
+aussi dire des mensonges semblables au vrai (<em>Théogonie</em>, 22-34).
+La nourrice transmet les premiers récits et la première langue, d’où le
+contrôle réclamé par Platon (<em>République</em>, II, 377c) et par
+Quintilien (I, 1, 4-5). Le prêtre détient une mémoire longue : Hérodote
+interroge les prêtres égyptiens (II, 99 et suiv.).</p>
+<p>Le πρῶτος εὑρέτης, ou <em>primus inuentor</em> (premier inventeur d’un art ou d’une pratique), donne au savoir une
+origine. Prométhée énumère les arts qu’il a donnés aux hommes (Eschyle,
+<em>Prométhée enchaîné</em>, 442-506), Pline dresse un catalogue
+d’inventeurs (<em>Histoire naturelle</em>, VII, 191 et suiv.) et Lucrèce
+célèbre Épicure (III, 1-30 ; V, 1-54).</p>
+<h3 id="experience-observation-temoignage" class="h3">Expérience, observation, témoignage</h3>
+<p>Hérodote distingue ce qu’il tient de sa vue, de son jugement
+et de son enquête (II, 99). Thucydide soumet les témoignages à la
+critique (I, 22). Aristote ordonne sensation, mémoire, expérience
+(ἐμπειρία) et art (τέχνη), ce dernier atteignant l’universel et la cause
+(<em>Métaphysique</em>, A, 1).</p>
+<h3 id="etude-de-cas-la-vertu-senseigne-t-elle" class="h3">Étude de cas : la vertu s’enseigne-t-elle ?</h3>
+<p>La question met à l’épreuve toute la chaîne de
+transmission. Dans le <em>Protagoras</em> (319a-328d), Socrate en doute,
+car de grands hommes n’ont pas su rendre leurs fils semblables à eux ;
+Protagoras répond que toute la cité enseigne la vertu, de la nourrice
+aux lois. Isocrate tient pour nécessaires les dons naturels, l’exercice
+et l’instruction, et refuse de promettre que l’enseignement suffise
+(<em>Contre les sophistes</em>, 14-18). L’enjeu est de distinguer un
+contenu communicable d’une disposition à former.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> L’autorité d’Homère est d’abord éthique : pour Marrou, son rôle éducatif tient à l’exemple héroïque proposé à l’imitation, le poète ayant pour fin d’immortaliser le héros plus que de produire un effet esthétique (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« L’imitation du héros »</span>, 1948). À Rome, révéler le <em>mos maiorum</em> à la jeunesse et le faire respecter comme norme indiscutée est la tâche essentielle de l’éducateur (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« La coutume des ancêtres »</span>, 1948).</p></aside>
+<h2 id="les-methodes" class="h2">Les méthodes</h2>
+<h3 id="collecter-abreger" class="h3">Collecter, abréger</h3>
+<p>Pline revendique <span class="iq">« viginti milia rerum dignarum cura »</span>, <span class="iq">« vingt mille
+faits dignes d’intérêt »</span> (Pline l’Ancien, <em>Histoire naturelle</em>,
+préface, 17, vers 77). Aulu-Gelle compose les <em>Nuits attiques</em> à
+partir de ses notes de lecture (préface). Justin abrège Trogue Pompée
+(préface). L’abrégé diffuse, mais il sélectionne et peut supplanter
+l’original.</p>
+<h3 id="innover-imiter-critiquer" class="h3">Innover, imiter, critiquer</h3>
+<p>Le modèle de l’imitation
+féconde est l’abeille : <span class="iq">« apes debemus imitari »</span>, <span class="iq">« nous devons imiter
+les abeilles »</span> (Sénèque, <em>Lettres</em>, 84, 3, vers 63-64), qui
+butinent puis transforment. Quintilien juge l’imitation seule
+insuffisante (X, 2). Sénèque affirme que la vérité reste ouverte à tous
+(<em>Lettres</em>, 33, 11). Héraclite, de son côté, dénie que
+l’accumulation de savoirs enseigne l’intelligence (fr. B40 DK).</p>
+<h3 id="comparaison-et-analogie" class="h3">Comparaison et analogie</h3>
+<p>Anaxagore fait des phénomènes la vue de
+l’invisible (fr. B21a DK). Hérodote conjecture le cours du Nil par
+comparaison avec l’Istros (II, 33). Platon compare le Bien au soleil
+(<em>République</em>, VI, 508-509). En grammaire, Varron expose la
+querelle de l’analogie et de l’anomalie (<em>De la langue latine</em>,
+VIII-X).</p>
+<h3 id="la-maieutique" class="h3">La maïeutique</h3>
+<p>Socrate se dit accoucheur d’âmes, stérile
+lui-même en savoir (Platon, <em>Théétète</em>, 150b-d). Dans le
+<em>Ménon</em> (80d-86c), l’interrogation d’un esclave sur la
+duplication du carré illustre la thèse selon laquelle apprendre est se
+ressouvenir. La transmission devient alors éveil, et non transfert.</p>
+<h3 id="texte-a-commenter-le-carre-du-menon" class="h3">Texte à commenter : le carré du <em>Ménon</em></h3>
+<p>L’esclave croit d’abord
+qu’en doublant le côté on double la surface, et obtient le quadruple. Il
+essaie une longueur intermédiaire, échoue encore, reconnaît son
+embarras, puis découvre que la diagonale fournit le côté cherché
+(82b-85b). Trois moments sont à distinguer : fausse assurance, aporie (impasse où l’interlocuteur admet ne plus savoir), découverte. L’erreur est donc une étape de la connaissance. On peut
+toutefois objecter que les questions de Socrate guident fortement la
+réponse.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> La sophistique introduit une méthode agonistique : Protagoras fonde son enseignement sur l’antilogie, art de soutenir sur toute question le pour et le contre, afin de l’emporter dans la discussion (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« La dialectique »</span>, 1948). Elle offre un contrepoint utile à la maïeutique (rapprochement de ma part).</p></aside>
+<h2 id="les-champs-de-connaissance" class="h2">Les champs de connaissance</h2>
+<h3 id="savoirs-speculatifs-et-pratiques" class="h3">Savoirs spéculatifs et pratiques</h3>
+<p>Aristote distingue sciences théorétiques, pratiques et productives
+(<em>Métaphysique</em>, E, 1). La hiérarchie favorise la contemplation,
+mais les traités techniques (Vitruve, Caton) témoignent d’un savoir
+d’usage revendiqué.</p>
+<h3 id="erudition-et-encyclopedisme" class="h3">Érudition et encyclopédisme</h3>
+<p>L’ἐγκύκλιος παιδεία
+désigne un cycle d’études générales, que Quintilien rend par <em>orbis
+doctrinae</em> (I, 10, 1). Vitruve l’exige de l’architecte (I, 1).
+Varron compose des <em>Disciplinae</em>, perdues, et Pline entend
+embrasser la nature entière (préface). Sénèque conteste que les arts
+libéraux rendent vertueux (<em>Lettres</em>, 88).</p>
+<h3 id="genres-disciplines-hierarchies" class="h3">Genres, disciplines, hiérarchies</h3>
+<p>Platon ordonne les mathématiques en
+propédeutique à la dialectique (<em>République</em>, VII, 521c-535a).
+Quintilien classe les auteurs par genres (X, 1). Classer revient à
+hiérarchiser, donc à décider de ce qui sera transmis.</p>
+<h3 id="causalite-mythe-etiologie" class="h3">Causalité, mythe, étiologie</h3>
+<p><span class="iq">« Felix qui potuit rerum cognoscere causas »</span>, <span class="iq">« heureux
+qui a pu connaître les causes des choses »</span> (Virgile,
+<em>Géorgiques</em>, II, 490, <span class="date">vers 29 av. J.-C.</span>). La cause peut être
+physique (Lucrèce) ou narrative (récit d’origine, dit étiologique) : Callimaque compose des <em>Aitia</em> (poème sur les <span class="iq">« causes »</span>, c’est-à-dire les origines de rites et de coutumes),
+Ovide expose les causes du calendrier (<em>Fastes</em>, I, 1). Le mythe
+de Prométhée chez Platon sert à penser la distribution des savoirs
+(<em>Protagoras</em>, 320c-322d).</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> Les écoles de droit constituent, selon Marrou, un type d’enseignement supérieur proprement romain, qui rompt le parallélisme avec les écoles grecques (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« L’enseignement du droit »</span>, 1948).</p><p>Chez le grammairien, l’explication des poètes demeure l’essentiel et nourrit une érudition surtout littéraire. Si l’idéal des arts libéraux maintient les disciplines mathématiques, celles-ci sont en fait très négligées à Rome (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Les classiques ; L’érudition, plus littéraire que scientifique »</span>, 1948). Il faut donc distinguer le programme théorique des savoirs et leur transmission effective.</p></aside>
+<h2 id="trois-savoirs-specialises" class="h2">Trois savoirs spécialisés</h2>
+
+<h3 id="la-medecine" class="h3">La médecine</h3>
+<p><span class="iq">« Ὁ βίος βραχύς, ἡ δὲ τέχνη μακρή »</span>, <span class="iq">« la vie est brève, l’art
+est long »</span> (Hippocrate, <em>Aphorismes</em>, I, 1, corpus des Ve-<span class="date">IVe s.
+av. J.-C.</span>) : l’art excède une existence et suppose donc la transmission.
+Le <em>Serment</em> d’Hippocrate engage à instruire ses fils, ceux de son maître et
+les disciples liés par contrat. Le savoir médical se pense ainsi comme
+une filiation réglée. À Rome, Caton met son fils en garde contre les
+médecins grecs (cité par Pline, XXIX, 14), signe qu’un savoir importé
+peut susciter la défiance.</p>
+<h3 id="le-droit" class="h3">Le droit</h3>
+<p>Cicéron se souvient d’avoir appris enfant la loi des Douze Tables
+comme une leçon obligée (<em>Des lois</em>, II, 59). Pomponius rapporte
+que Cnaeus Flavius divulgua les formules d’action jusque-là réservées
+(<em>Digeste</em>, I, 2, 2, 7). La publication d’un savoir déplace un
+pouvoir.</p>
+<h3 id="lhistoire" class="h3">L’histoire</h3>
+<p>Polybe reproche à Timée une science livresque : l’historien doit
+avoir l’expérience des affaires et des lieux (XII, 25-28). La
+bibliothèque ne dispense ni de voir ni d’interroger.</p>
+<h1 id="la-transmission-des-connaissances" class="h1">La transmission des connaissances</h1>
+<h2 id="les-supports-oral-ecrit-images" class="h2">Les supports : oral, écrit, images</h2>
+<p>Le mythe de Theuth accuse l’écriture de produire l’oubli et une
+apparence de savoir (Platon, <em>Phèdre</em>, 274c-275b), critique
+elle-même transmise par écrit. Les druides, selon César, refusent
+d’écrire leur doctrine (<em>Guerre des Gaules</em>, VI, 14).</p>
+<p><strong>Livre, manuel, tablettes.</strong> On écrit sur tablettes de
+cire, rouleaux de papyrus, puis codex. Martial signale un Homère tenant
+dans un codex de parchemin (XIV, 184).</p>
+<p><strong>Mémoire, annales, archives.</strong> L’art de la mémoire est
+attribué à Simonide (Cicéron, <em>De l’orateur</em>, II, 351-354). Les
+annales des pontifes conservaient les événements année par année
+(<em>ibid.</em>, II, 52).</p>
+<p><strong>Arts et images.</strong> Horace tient que ce qui entre par
+les yeux frappe davantage que ce qui entre par l’oreille (<em>Art
+poétique</em>, 180-182). Les <em>Imagines</em> de Varron associaient
+portraits et notices (Pline, XXXV, 11). La performance (rhapsodes,
+chœurs) transmet par le corps et la voix.</p>
+<p><strong>Citations, remplois, extraits.</strong> Athénée et Aulu-Gelle
+préservent par la citation des textes perdus ; Stobée compile des
+extraits pour son fils. Dans les monuments, le remploi (réutilisation de sculptures d’un monument plus ancien) de reliefs sur l’arc de Constantin réinterprète un héritage visuel.</p>
+<h3 id="texte-a-commenter-le-phedre" class="h3">Texte à commenter : le <em>Phèdre</em></h3>
+<p>Theuth présente l’écriture comme un
+remède (φάρμακον) pour la mémoire ; le roi Thamous répond qu’elle sert
+le rappel (ὑπόμνησις) et non la mémoire vive (274e-275b). Socrate ajoute
+que les écrits, comme les peintures, se taisent quand on les interroge
+et roulent partout sans choisir leur lecteur (275d-e). La critique vise
+moins l’écrit en soi qu’un savoir privé de dialogue.</p>
+<h3 id="lire-digerer-ecrire" class="h3">Lire, digérer, écrire</h3>
+<p>Sénèque conseille d’alterner lecture et écriture et d’assimiler les
+lectures comme une nourriture. La ressemblance avec le modèle doit être
+celle d’un fils à son père, non d’un portrait à son original
+(<em>Lettres</em>, 84). Cicéron loue de son côté les lettres, qui <span class="iq">«
+nourrissent la jeunesse et charment la vieillesse »</span> (Cicéron, <em>Pour
+Archias</em>, 16, <span class="date">62 av. J.-C.</span>).</p>
+<h3 id="traduire-pour-transmettre" class="h3">Traduire pour transmettre</h3>
+<p>Suétone présente Livius Andronicus et Ennius, poètes à demi grecs,
+comme les premiers maîtres, enseignant dans les deux langues
+(<em>Grammairiens et rhéteurs</em>, 1). Cicéron entend donner la
+philosophie aux Latins en leur langue (<em>Tusculanes</em>, I, 1-6).
+Traduire suppose de forger un lexique, donc de réélaborer les
+concepts.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> L’apprentissage de la lecture va du simple au composé, selon une analyse de l’objet à connaître qui ignore délibérément la psychologie de l’enfant (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« La lecture »</span>, 1948). Le support conditionne aussi le travail : le <em>codex</em> n’apparaît que sous l’Empire romain, et les chrétiens l’adoptent avec empressement pour leurs Écritures (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Livres, cahiers et tablettes »</span>, 1948).</p><p>La transmission des langues dispose d’outils propres : au début du III<sup>e</sup> siècle apparaissent des manuels bilingues, les <em>Hermeneumata Pseudodositheana</em>, qui circulent en Occident jusqu’au Moyen Âge (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Manuels scolaires bilingues »</span>, 1948).</p></aside>
+<h2 id="les-lieux" class="h2">Les lieux</h2>
+<p><strong>École.</strong> Quintilien la préfère au préceptorat
+domestique, pour l’émulation (I, 2).</p>
+<p><strong>Maison et gynécée.</strong> Le gynécée est la partie de la maison réservée aux femmes. Ischomaque instruit sa jeune
+épouse (Xénophon, <em>Économique</em>, VII-X). Tacite idéalise
+l’éducation <span class="iq">« dans le giron de la mère »</span> (<em>Dialogue des
+orateurs</em>, 28).</p>
+<p><strong>Espaces sociaux.</strong> Le banquet transmet des valeurs
+aristocratiques (Théognis, 27-38) et accueille la recherche
+philosophique (Platon, <em>Banquet</em>). Le gymnase et la palestre
+encadrent le dialogue (<em>Lysis</em>, 203a-204a). Les écoles prennent
+le nom de leur lieu : Académie, Lycée, Jardin, Portique. Socrate parle à
+l’agora (<em>Apologie</em>, 17c). Des maximes sont inscrites au
+sanctuaire de Delphes (<em>Protagoras</em>, 343a-b). Pline décrit la
+saison des <em>recitationes</em> (lectures publiques où l’auteur présente son œuvre à des invités) et leur public distrait
+(<em>Lettres</em>, I, 13) ; Martial raille un poète qui récite jusqu’aux
+thermes (III, 44). L’église devient le lieu de la prédication.</p>
+<p><strong>Théâtre.</strong> Aux enfants le maître, aux adultes les
+poètes : telle est la thèse prêtée à Eschyle (Aristophane,
+<em>Grenouilles</em>, 1054-1055).</p>
+<p><strong>Bibliothèques.</strong> Strabon fait d’Aristote le premier
+collectionneur de livres connu de lui, inspirateur des rois d’Égypte
+(XIII, 1, 54). Alexandrie unit collection et philologie. À Rome, Asinius
+Pollion ouvre la première bibliothèque publique (Pline, XXXV, 10).</p>
+<p><strong>Monastères.</strong> La <em>Règle</em> de saint Benoît (48)
+fixe des temps de lecture ; Cassiodore recommande la copie des textes
+(<em>Institutions</em>, I, 30).</p>
+<h3 id="pratiques-de-lecture-et-de-travail" class="h3">Pratiques de lecture et de travail</h3>
+<p>Pline le Jeune décrit son oncle se faisant lire des livres à table et au
+bain, et prenant des extraits de tout (<em>Lettres</em>, III, 5) :
+l’érudition repose sur une organisation et sur le travail servile de
+lecteurs et de secrétaires. Augustin s’étonne de voir Ambroise lire en
+silence (<em>Confessions</em>, VI, 3) ; on ne saurait en conclure que la
+lecture silencieuse était inconnue. Sénèque fait des livres une société
+choisie : on peut converser avec les philosophes de tous les siècles
+(<em>De la brièveté de la vie</em>, 14).</p>
+<h3 id="la-diffusion-echappe-a-lauteur" class="h3">La diffusion échappe à l’auteur</h3>
+<p>Galien se plaint de voir circuler sous d’autres noms, ou altérées,
+des notes destinées à ses élèves (<em>Sur ses propres livres</em>,
+prologue). Authentifier et cataloguer devient une condition de la
+transmission.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> Au Musée d’Alexandrie, la faveur des Lagides attire des savants et des lettrés, nourris aux frais du roi, exemptés d’impôts et vivant en communauté : le patronage politique est ainsi une condition matérielle de la recherche (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Le Musée et le haut enseignement scientifique »</span>, 1948).</p><p>À Rome, Vespasien institue des chaires officielles de rhétorique. Marrou en limite la portée : elles ne concernent que Rome et n’ont probablement été que deux, la latine ayant Quintilien pour premier titulaire (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Chaires d’État »</span>, 1948).</p></aside>
+<h2 id="les-acteurs" class="h2">Les acteurs</h2>
+<p><strong>Famille.</strong> Caton enseigne lui-même à son fils les
+lettres, le droit et les exercices du corps (Plutarque, <em>Caton
+l’Ancien</em>, 20).</p>
+<p><strong>Maître et élèves.</strong> Le maître doit adopter envers ses
+élèves les sentiments d’un père (Quintilien, II, 2, 4).</p>
+<p><strong>Éraste et éromène.</strong> L’éraste est l’adulte qui aime, l’éromène l’adolescent aimé. La relation pédérastique grecque,
+asymétrique, entre un adulte et un adolescent, était pensée par certains
+comme éducative (Théognis à Cyrnos ; discours de Pausanias,
+<em>Banquet</em>, 184c-e). Socrate refuse que la sagesse coule d’un être
+à l’autre par contact (175d). Il faut analyser cette institution
+historiquement, sans reprendre à son compte sa justification.</p>
+<p><strong>Médiateurs du divin.</strong> Le dieu de Delphes <span class="iq">« ne dit ni
+ne cache, mais fait signe »</span> (Héraclite, fr. B93 DK, <span class="date">vers 500 av. J.-C.</span>).
+Pythie, prêtres, mystes (initiés aux mystères) et prophètes transmettent un savoir qui appelle
+l’interprétation.</p>
+<p><strong>Figures du savant.</strong> Sophistes enseignant contre
+salaire et conférenciers (<em>Protagoras</em>), philosophes, orateurs
+(Cicéron, <em>De l’orateur</em>, I), poètes, experts (médecins,
+architectes, agronomes).</p>
+<h3 id="le-maitre-en-question" class="h3">Le maître en question</h3>
+<p>Plutarque refuse de
+concevoir l’esprit comme un vase à remplir : il le compare à un
+combustible qu’il faut enflammer (<em>Comment écouter</em>, 48c).
+Quintilien demande en retour aux élèves d’aimer leurs maîtres autant que
+leurs études (II, 9). Augustin radicalise la question : les mots
+avertissent, mais seul le maître intérieur, le Christ, fait comprendre
+(<em>Le Maître</em>, 11-14). L’enseignant humain devient occasion plutôt
+que source.</p>
+<h3 id="femmes-savantes-et-transmettrices" class="h3">Femmes savantes et transmettrices</h3>
+<p>Socrate attribue son savoir sur l’amour à Diotime (<em>Banquet</em>,
+201d) et présente Aspasie comme son maître de rhétorique
+(<em>Ménexène</em>, 235e), non sans ironie possible ; l’historicité de
+Diotime est discutée. Sappho est associée à un cercle de jeunes filles
+dont la nature exacte reste débattue. À Alexandrie, Hypatie enseigne la
+philosophie à un large auditoire avant d’être assassinée en 415 (Socrate
+le Scolastique, <em>Histoire ecclésiastique</em>, VII, 15).</p>
+<h3 id="esclaves-et-affranchis" class="h3">Esclaves et affranchis</h3>
+<p>Pédagogues, copistes, lecteurs et une partie des grammairiens sont de
+condition servile ou affranchie (voir Suétone, <em>Grammairiens et
+rhéteurs</em>). La hiérarchie du savoir ne recouvre donc pas la
+hiérarchie sociale.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> Le pédagogue n’est pas le maître : cet esclave accompagne l’enfant, mais exerce aussi une surveillance morale (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Le gouverneur ou pédagogue »</span>, 1948). Quant au maître d’école, son métier reste humble et assez méprisé pendant toute l’Antiquité (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Condition du maître »</span>, 1948). La valeur reconnue au savoir ne rejaillit donc pas nécessairement sur celui qui en transmet les rudiments (cette conclusion est mon interprétation).</p></aside>
+<h2 id="lintransmissible" class="h2">L’intransmissible</h2>
+<p>L’<em>Hymne homérique à Déméter</em> (476-482) interdit de divulguer
+les rites d’Éleusis. Apulée interrompt le récit de son initiation au
+seuil du secret (<em>Métamorphoses</em>, XI, 23). La <em>Lettre VII</em>
+(341c-d), d’authenticité discutée, soutient que le savoir philosophique
+ne se formule pas comme les autres. Gorgias argumente que, même
+connaissable, l’être serait incommunicable (Sextus Empiricus, <em>Contre
+les savants</em>, VII, 65-87). Il faut distinguer l’interdit (mystères)
+et l’impossibilité (limites du langage).</p>
+<h2 id="les-formes-litteraires-du-savoir" class="h2">Les formes littéraires du savoir</h2>
+<p><strong>Poésie didactique.</strong> Hésiode (<em>Les Travaux et
+les Jours</em>), Lucrèce, Virgile. Lucrèce compare la poésie au miel qui
+enduit la coupe d’un remède amer (I, 936-950).</p>
+<p><strong>Traités et dialogues.</strong> Les τέχναι et <em>artes</em>
+systématisent une compétence ; le dialogue (Platon, Cicéron) met le
+savoir en débat.</p>
+<p><strong>Fables et allégories.</strong> Phèdre assigne à la fable le
+double don de divertir et de conseiller (I, prologue, 3-4). La caverne
+figure l’éducation comme conversion du regard (<em>République</em>, VII,
+514a-518d).</p>
+<p><strong>Diatribe, sermons, homélies.</strong> La diatribe,
+prédication morale dialoguée, se lit chez Télès ; les
+<em>Entretiens</em> d’Épictète, notés par Arrien, s’en rapprochent.
+Augustin théorise l’éloquence du prédicateur (<em>Doctrine
+chrétienne</em>, IV) ; Jean Chrysostome illustre l’homélie.</p>
+<h3 id="texte-a-commenter-le-miel-de-lucrece" class="h3">Texte à commenter : le miel de Lucrèce</h3>
+<p>Comme le médecin enduit de miel la coupe
+d’absinthe pour que l’enfant boive et guérisse, le poète revêt de charme
+une doctrine austère (I, 936-950). La tromperie porte sur la saveur, non
+sur le remède. Le passage engage le rapport entre plaisir et vérité,
+d’autant qu’Épicure se défiait de la culture traditionnelle.</p>
+<h1 id="education-et-instruction" class="h1">Éducation et instruction</h1>
+<h2 id="education-grecque-et-education-romaine-vue-comparee" class="h2">Éducation grecque et éducation romaine : vue comparée</h2>
+<p>Rome n’invente pas seule son système éducatif : à partir du IIIe et surtout du <span class="date">IIe s. av. J.-C.</span>, elle greffe l’école grecque sur une éducation plus ancienne, familiale et civique (<em>mos maiorum</em>). D’où une structure scolaire calquée sur la Grèce, mais des finalités et un rapport à l’État différents. Deux erreurs sont à éviter : croire que Rome copie la Grèce, ou que <span class="iq">« la Grèce »</span> forme un bloc (Sparte, Athènes et le monde hellénistique diffèrent fortement).</p>
+<div class="tbl"><table>
+<thead><tr><th>Critère</th><th>Grèce</th><th>Rome</th></tr></thead>
+<tbody>
+<tr><td><strong>Finalité</strong></td><td>Former l’homme accompli par la παιδεία ; à l’époque hellénistique, appartenir à la communauté des lettrés (Isocrate, <em>Panégyrique</em>, 50). Sparte vise le soldat (Xénophon, <em>Constitution des Lacédémoniens</em>, 2).</td><td>Former le citoyen fidèle au <em>mos maiorum</em>, puis l’orateur : <em>uir bonus dicendi peritus</em>, <span class="iq">« l’homme de bien habile à parler »</span> (Quintilien, XII, 1, 1, formule attribuée à Caton).</td></tr>
+<tr><td><strong>Cadre initial</strong></td><td>Précepteur aristocratique (Phénix auprès d’Achille), puis cité : école, gymnase, palestre ; à Sparte, l’<em>agôgè</em>.</td><td>Famille : le père enseigne lui-même (Plutarque, <em>Caton l’Ancien</em>, 20) ; la mère surveille la petite enfance (Tacite, <em>Dialogue des orateurs</em>, 28).</td></tr>
+<tr><td><strong>Rôle de l’État</strong></td><td>Très variable : total à Sparte, contrôle de l’éphébie à Athènes, mais lettres laissées à l’initiative privée. Aristote réclame une éducation commune (<em>Politique</em>, VIII, 1).</td><td>Pas d’éducation publique réglée (Cicéron, <em>République</em>, IV, 3). Interventions ponctuelles : mesures de 161 et <span class="date">92 av. J.-C.</span>, chaires de Vespasien (Suétone, <em>Vespasien</em>, 18).</td></tr>
+<tr><td><strong>Degrés</strong></td><td>Maître des lettres (grammatiste), grammairien, puis rhéteur ou philosophe ; éphébie pour le citoyen athénien.</td><td>Même trio : <em>litterator</em> ou <em>magister ludi</em>, <em>grammaticus</em>, rhéteur (Apulée, <em>Florides</em>, 20), calqué sur le modèle grec.</td></tr>
+<tr><td><strong>Langue</strong></td><td>Une seule langue d’enseignement.</td><td>Bilinguisme : on commence par le grec (Quintilien, I, 1, 12) ; Livius Andronicus et Ennius enseignent dans les deux langues (Suétone, <em>Grammairiens et rhéteurs</em>, 1).</td></tr>
+<tr><td><strong>Corps et musique</strong></td><td>Gymnastique pour le corps, musique pour l’âme (Platon, <em>République</em>, II, 376e) ; le gymnase est aussi un lieu de sociabilité (<em>Lysis</em>, 203a-204a).</td><td>L’école est centrée sur les lettres ; l’exercice physique relève plutôt de la préparation militaire <span class="tag check" title="À vérifier">⚠</span> à vérifier chez Marrou, t. II.</td></tr>
+<tr><td><strong>Savoirs privilégiés</strong></td><td>Philosophie, mathématiques, dialectique, sophistique.</td><td>Éloquence, droit (enseignement proprement romain selon Marrou), histoire exemplaire ; mathématiques au programme en théorie, négligées en pratique.</td></tr>
+<tr><td><strong>Maîtres</strong></td><td>Maître d’école au métier humble, sophistes payés, pédagogue esclave.</td><td>Même mépris pour le maître élémentaire ; nombreux grammairiens et rhéteurs grecs, esclaves ou affranchis (Suétone, <em>Grammairiens et rhéteurs</em>).</td></tr>
+<tr><td><strong>Rapport à l’autre culture</strong></td><td>Hellénocentrisme et notion de Barbare, mais on est Grec par la culture plus que par la naissance (Isocrate).</td><td>Méfiance (Caton contre les médecins grecs), puis acculturation : <span class="iq">« la Grèce conquise a conquis son farouche vainqueur »</span> (Horace, <em>Épîtres</em>, II, 1, 156).</td></tr>
+</tbody></table></div>
+<p><strong>Ce qui rapproche.</strong> Trois degrés d’école, pédagogie de la mémoire, de l’imitation et de l’émulation, éducation réservée aux élites, savoir comme distinction sociale et maître peu considéré.</p>
+<p><strong>Ce qui sépare.</strong> Le centre de gravité : philosophie et cité en Grèce, éloquence, droit et famille à Rome. Rome ajoute aussi un bilinguisme et un rapport plus ambivalent à une culture reçue d’un peuple conquis.</p>
+<p><strong>Précaution de méthode.</strong> Comparer des états comparables : la Rome républicaine de Caton avec l’Athènes classique, la Rome de Quintilien avec la Grèce hellénistique et impériale de Plutarque. Les références de ce tableau sont données de mémoire et à vérifier.</p>
+<h2 id="lecole" class="h2">L’école</h2>
+<p><strong>Personnel.</strong> Le pédagogue accompagne l’enfant. Apulée
+compare le savoir à trois coupes, versées par le <em>litterator</em>, le
+<em>grammaticus</em> et le rhéteur (<em>Florides</em>, 20) ; le premier
+correspond au grammatiste ou <em>magister ludi</em>, maître d’école qui enseigne lecture, écriture et calcul ; le <em>grammaticus</em> explique les poètes et la langue correcte ; le rhéteur forme à l’éloquence.</p>
+<p><strong>Méthodes.</strong> La mémoire est le premier indice du talent
+(Quintilien, I, 3, 1). Horace se souvient d’Orbilius, prompt aux coups
+(<em>Épîtres</em>, II, 1, 69-71) ; Quintilien condamne les châtiments
+corporels (I, 3, 14-17).</p>
+<p><strong>Lecture, écriture, exercices.</strong> Après les lettres et
+l’explication des poètes viennent les προγυμνάσματα, exercices préparatoires de composition allant du simple au complexe (fable, chrie — développement d’un mot ou d’un acte attribué à un personnage —, éloge, etc.), codifiés notamment par Aelius Théon.</p>
+<p><strong>Canons et cycles.</strong> La liste de Quintilien (X, 1)
+montre qu’un classique est un auteur que l’école reconduit. La
+progression grammaire, rhétorique, philosophie n’était pas suivie par
+tous.</p>
+<p><strong>Langues.</strong> Quintilien fait commencer par le grec (I,
+1, 12). Augustin dit avoir détesté son apprentissage
+(<em>Confessions</em>, I, 13-14).</p>
+<h3 id="peut-on-appeler-ces-etudes-liberales" class="h3">Peut-on appeler ces études <span class="iq">« libérales »</span> ?</h3>
+<p>Sénèque explique qu’on les nomme ainsi parce qu’elles sont
+dignes d’un homme libre, mais que la seule étude véritablement libérale
+est la sagesse, qui rend libre (<em>Lettres</em>, 88, 2). La grammaire
+ou la géométrie préparent l’âme sans produire la vertu. La culture
+scolaire est ainsi un seuil, non une fin.</p>
+<h3 id="une-ecole-financee-par-la-communaute" class="h3">Une école financée par la communauté</h3>
+<p>Pline propose aux parents de Côme de payer des maîtres sur place, en
+contribuant lui-même pour un tiers, afin que les enfants étudient dans
+leur patrie et que le recrutement reste surveillé (<em>Lettres</em>, IV,
+13). L’exemple montre une initiative civique et privée à la fois, hors
+de tout système général.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> En Grèce, l’école naît de la démocratisation d’une éducation d’abord aristocratique : destiné à l’ensemble des hommes libres, l’enseignement devient nécessairement collectif (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Apparition de l’école »</span>, 1948). Les sophistes, eux, n’ouvrent pas encore d’école institutionnelle : ils pratiquent un préceptorat collectif et payant (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Le métier de professeur »</span>, 1948).</p><p>L’ἐγκύκλιος παιδεία ne doit pas être confondue avec l’encyclopédisme : elle désigne une <span class="iq">« éducation vulgaire, courante, communément reçue »</span> (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« L’idéal de l’ἐγκύκλιος παιδεία »</span>, 1948). La distinction est décisive : il s’agit d’une culture générale, non d’un savoir total.</p><p>À Rome, les écoles de langue latine doublent les écoles grecques et en calquent les trois degrés, apparus à des dates différentes (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Naissance des écoles latines »</span>, 1948). La pédagogie y repose sur la mémoire, l’imitation, l’émulation et la coercition (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Sévérité et humanité »</span>, 1948).</p></aside>
+<h2 id="les-modes-deducation" class="h2">Les modes d’éducation</h2>
+<p><strong>Sparte et Athènes.</strong> Sparte organise, par l’<em>agôgè</em> (cycle d’éducation collective et obligatoire des garçons, contrôlé par l’État), une éducation collective et militaire (Xénophon, <em>Constitution des
+Lacédémoniens</em>, 2 ; Plutarque, <em>Lycurgue</em>, 16-21). L’éphébie athénienne (service civique et militaire de deux ans, vers 18-20 ans, attesté au <span class="date">IVe s. av. J.-C.</span>) forme les jeunes citoyens (<em>Constitution d’Athènes</em>,
+42). Nos sources sur Sparte sont extérieures ou tardives et souvent
+idéalisantes.</p>
+<p><strong>Grèce, Rome, étrangers.</strong> Cicéron constate que Rome
+n’a pas voulu d’éducation publique uniformément réglée
+(<em>République</em>, IV, 3). Les Perses enseigneraient à monter à
+cheval, tirer à l’arc et dire la vérité (Hérodote, I, 136).</p>
+<p><strong>Public et privé.</strong> Aristote réclame une éducation
+commune, car la cité a une seule fin (<em>Politique</em>, VIII, 1).</p>
+<p><strong>Païens et chrétiens.</strong> <span class="iq">« Ciceronianus es, non
+Christianus »</span>, <span class="iq">« tu es cicéronien, non chrétien »</span> (Jérôme,
+<em>Lettres</em>, 22, 30, 384). Tertullien oppose Athènes à Jérusalem
+(<em>De la prescription</em>, 7), tandis que Basile de Césarée enseigne
+à tirer profit des lettres grecques (<em>Aux jeunes gens</em>).
+L’empereur Julien entend écarter les chrétiens de l’enseignement des
+auteurs païens (<em>Lettres</em>, 61, dans l’édition de J. Bidez).</p>
+<p><strong>Filles et garçons.</strong> Platon ouvre la même éducation
+aux gardiennes (<em>République</em>, V, 451d-457b) ; Musonius Rufus
+défend la philosophie pour les femmes (III-IV). La pratique restait très
+inégale.</p>
+<p><strong>Hier et aujourd’hui.</strong> La nostalgie de l’ancienne
+éducation est un lieu commun (Aristophane, <em>Nuées</em>, 961 et suiv.
+; Tacite, <em>Dialogue</em>, 28-29) : elle renseigne autant sur les
+inquiétudes du présent que sur le passé.</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> L’<em>agôgè</em> spartiate, tout entière aux mains de l’État, vise la formation de l’hoplite (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Éducation d’État »</span>, 1948). Marrou situe vers 550 un raidissement : Sparte n’a donc pas toujours été la cité fermée à la culture que retient le cliché (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« Le grand refus »</span>, 1948). L’éphébie attique adapte au régime démocratique cette formation du soldat-citoyen ; sa date d’apparition reste discutée (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« L’éphébie attique »</span>, 1948).</p><p>La vieille éducation romaine a pour cadre la famille et pour norme le <em>mos maiorum</em> (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« La coutume des ancêtres ; Éducation familiale »</span>, 1948).</p><p>Chez les chrétiens, <span class="iq">« adopter le système d’éducation classique n’était pas »</span> en accepter la culture (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Opposition chrétienne à la culture classique »</span>, 1948). L’Église ne suit pas Tertullien dans son interdiction du métier d’enseignant (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Les chrétiens dans l’enseignement classique »</span>, 1948), et la présence chrétienne semble avoir peu modifié la pédagogie quotidienne (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. II, <span class="iq">« Peu d’influence chrétienne sur l’école »</span>, 1948).</p></aside>
+<h2 id="les-relations-dapprentissage" class="h2">Les relations d’apprentissage</h2>
+<p><strong>Maîtres et élèves.</strong> Phénix doit faire
+d’Achille un diseur de paroles et un faiseur d’actes (<em>Iliade</em>,
+IX, 442-443) ; le centaure Chiron lui enseigne les remèdes (XI, 832).
+Parmi les élèves : Télémaque, Alcibiade, Phidippide des
+<em>Nuées</em>.</p>
+<p><strong>Éduqué et non éduqué.</strong> À l’ἀστεῖος, citadin raffiné,
+s’opposent l’ἄγροικος, rustre (Théophraste, <em>Caractères</em>, 4),
+l’ἀγοραῖος, homme vulgaire de la place, et l’ἀπαίδευτος. Aux
+πεπαιδευμένοι répondent le <em>doctus</em> et l’<em>urbanus</em>, contre
+le <em>rusticus</em> (Catulle, 22). <em>Paganus</em> désigne le
+villageois, puis le païen. Le pédant montre qu’un savoir mal employé
+disqualifie.</p>
+<p><strong>Détournement.</strong> Ovide se fait précepteur d’amour
+(<em>Art d’aimer</em>, I, 1-2), parodiant la poésie didactique.</p>
+<p><strong>Savoir et ignorer.</strong> Socrate se juge plus sage en ce
+qu’il ne croit pas savoir ce qu’il ignore (<em>Apologie</em>, 21d).</p>
+<h3 id="choisir-la-culture" class="h3">Choisir la culture</h3>
+<p>Dans <em>Le Songe</em>, Lucien met en scène la
+Sculpture et la Culture (Παιδεία) se disputant sa personne : la seconde
+promet gloire et rang. Le récit révèle la valeur sociale attachée au
+savoir lettré, opposé au travail manuel ; son caractère autobiographique
+et rhétorique interdit d’y voir un simple témoignage.</p>
+<h2 id="education-et-civilisation" class="h2">Éducation et civilisation</h2>
+<p><strong>Παιδεία.</strong> Périclès nomme Athènes <span class="iq">« τῆς Ἑλλάδος
+παίδευσιν »</span>, <span class="iq">« l’école de la Grèce »</span> (Thucydide, II, 41, 1, <span class="date">Ve s. av.
+J.-C.</span>). Pour Isocrate, on est Grec par la culture plus que par la
+naissance (<em>Panégyrique</em>, 50). Aulu-Gelle rapproche
+<em>humanitas</em> et παιδεία (XIII, 17).</p>
+<p><strong>Acculturation.</strong> <span class="iq">« Graecia capta ferum uictorem cepit
+»</span>, <span class="iq">« la Grèce conquise a conquis son farouche vainqueur »</span> (Horace,
+<em>Épîtres</em>, II, 1, 156, <span class="date">vers 14 av. J.-C.</span>). Tacite montre l’envers
+: la culture romaine adoptée par les Bretons participe de leur servitude
+(<em>Agricola</em>, 21).</p>
+<p><strong>Le Barbare.</strong> La notion est relative. Exilé à Tomes,
+Ovide écrit : <span class="iq">« barbarus hic ego sum »</span>, <span class="iq">« ici, le barbare, c’est moi »</span>
+(<em>Tristes</em>, V, 10, 37, vers 12).</p>
+<p><strong>Les leçons de l’histoire.</strong> Thucydide veut léguer un <span class="iq">«
+acquis pour toujours »</span> (I, 22, 4). Polybe y voit une formation politique
+(I, 1), et Cicéron la nomme <span class="iq">« magistra uitae »</span>, <span class="iq">« maîtresse de vie »</span>
+(<em>De l’orateur</em>, II, 36, <span class="date">55 av. J.-C.</span>).</p>
+<aside class="note m"><p><strong>Apport de Marrou.</strong> Pour Marrou, l’éducation constitue le centre de la civilisation hellénistique : lorsque le cadre de la cité s’efface, elle prend une importance de premier plan (H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, t. I, <span class="iq">« L’éducation au centre de la civilisation hellénistique »</span>, 1948).</p><p>Piste critique (interprétation, non tirée de Marrou) : cette synthèse de 1948 est à confronter à des travaux plus récents avant d’en reprendre les thèses en copie.</p></aside>
+<h1 id="conclusion-et-axes-de-dissertation" class="h1">Conclusion et axes de dissertation</h1>
+<p>La transmission antique conserve (autorités, canons), mais
+chaque reprise trie, abrège, conteste ou déplace. Trois tensions peuvent
+structurer une dissertation : autorité et examen critique ; oralité
+vivante et fixation écrite ; diffusion du savoir et distinction sociale.</p>
+<h2 id="sujets-dentrainement" class="h2">Sujets d’entraînement</h2>
+
+<h3 id="sujet-1-transmettre-est-ce-seulement-conserver" class="h3">Sujet 1 : <span class="iq">« Transmettre, est-ce seulement conserver ? »</span></h3>
+<ol><li>La transmission conserve : autorités, canons, mémoire, archives.</li><li>Elle transforme : sélection, abrégé, imitation, critique (Sénèque, Pline, Quintilien).</li><li>Elle vise à former un sujet capable de juger : maïeutique, appropriation, limites du maître.</li></ol>
+<h3 id="sujet-2-le-savoir-peut-il-senseigner" class="h3">Sujet 2 : <span class="iq">« Le savoir peut-il s’enseigner ? »</span></h3>
+<ol type="1">
+<li>L’institution l’affirme : école, exercices, traités.</li>
+<li>La philosophie en doute : <em>Protagoras</em>, mystères, <em>Lettre
+VII</em>, Gorgias.</li>
+<li>L’enseignement n’infuse pas le savoir, il en suscite la recherche
+(<em>Ménon</em>, Plutarque, Augustin).</li>
+</ol>
+<h3 id="sujet-3-leducation-fait-elle-lhomme-civilise" class="h3">Sujet 3 : <span class="iq">« L’éducation fait-elle l’homme civilisé ? »</span></h3>
+<ol type="1">
+<li>La παιδεία distingue le Grec, le citoyen, le lettré.</li>
+<li>Cette distinction exclut et peut dominer : Barbare, rustre,
+<em>Agricola</em>.</li>
+<li>La frontière est réversible : Rome et la Grèce, Ovide à Tomes.</li>
+</ol>
+<h3 id="sujet-4-rome-a-t-elle-seulement-imite-leducation-grecque" class="h3">Sujet 4 : <span class="iq">« Rome a-t-elle seulement imité l’éducation grecque ? »</span></h3>
+<ol type="1">
+<li>Elle imite : trois degrés calqués, grec enseigné d’abord, maîtres grecs.</li>
+<li>Elle résiste et infléchit : famille et <em>mos maiorum</em>, droit, absence d’État éducateur (Cicéron, <em>République</em>, IV, 3).</li>
+<li>Elle synthétise : l’<em>humanitas</em> est une παιδεία romanisée (Aulu-Gelle, XIII, 17 ; Horace, <em>Épîtres</em>, II, 1, 156).</li>
+</ol>
+<h2 id="introduction-redigee-sujet-1" class="h2">Introduction rédigée (sujet 1)</h2>
+<p>Lorsque Sénèque propose au lecteur d’imiter les abeilles, il refuse
+deux attitudes : l’invention sans héritage et la répétition sans
+appropriation. Transmettre semble d’abord signifier conserver,
+c’est-à-dire soustraire à l’oubli des récits, des normes et des
+techniques que garantissent des autorités. Pourtant, nul héritage ne
+passe intact : le support, la langue, le maître et le destinataire le
+sélectionnent et l’infléchissent. Dès lors, la transformation
+menace-t-elle la transmission, ou en est-elle la condition ? La
+transmission antique se donne comme fidélité à un dépôt ; elle opère
+cependant par choix et par réécriture ; elle trouve enfin son
+accomplissement dans un sujet capable de juger ce qu’il reçoit.</p>
+<h2 id="autoevaluation" class="h2">Autoévaluation</h2>
+<p>Répondez avant d’ouvrir la correction.</p>
+<details>
+<summary>
+Que reproche Thamous à l’écriture ?
+</summary>
+Elle favorise le rappel externe au détriment de la mémoire et donne
+l’apparence du savoir (<em>Phèdre</em>, 274e-275b).
+</details>
+<details>
+<summary>
+Quels sont les trois maîtres des trois coupes d’Apulée ?
+</summary>
+Le <em>litterator</em>, le grammairien, le rhéteur (<em>Florides</em>,
+20).
+</details>
+<details>
+<summary>
+Pourquoi les abeilles chez Sénèque ?
+</summary>
+Elles transforment ce qu’elles butinent : image de l’assimilation
+(<em>Lettres</em>, 84).
+</details>
+<details>
+<summary>
+Que distingue la notion d’intransmissible ?
+</summary>
+L’interdit de divulguer (mystères) et l’impossibilité de communiquer
+(Gorgias).
+</details>
+<details>
+<summary>
+Qui oppose le vase au combustible ?
+</summary>
+Plutarque, <em>Comment écouter</em>, 48c.
+</details>
+<details>
+<summary>
+Quelle mesure de Pline pour Côme ?
+</summary>
+Le cofinancement de maîtres avec les parents (<em>Lettres</em>, IV, 13).
+</details>
+<h2 id="lexique" class="h2">Lexique</h2>
+<div class="tbl"><table>
+<thead>
+<tr class="header">
+<th>Terme</th>
+<th>Sens</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>ἱστορία</td>
+<td>enquête</td>
+</tr>
+<tr class="even">
+<td>ἐμπειρία</td>
+<td>expérience</td>
+</tr>
+<tr class="odd">
+<td>τέχνη / <em>ars</em></td>
+<td>savoir-faire réglé, art</td>
+</tr>
+<tr class="even">
+<td>ἐπιστήμη / <em>scientia</em></td>
+<td>science</td>
+</tr>
+<tr class="odd">
+<td>σοφία / <em>sapientia</em></td>
+<td>sagesse</td>
+</tr>
+<tr class="even">
+<td>παιδεία / <em>humanitas</em></td>
+<td>éducation, culture</td>
+</tr>
+<tr class="odd">
+<td>μάθησις / <em>disciplina</em></td>
+<td>apprentissage, enseignement</td>
+</tr>
+<tr class="even">
+<td>μνήμη / <em>memoria</em></td>
+<td>mémoire</td>
+</tr>
+<tr class="odd">
+<td>μίμησις / <em>imitatio</em></td>
+<td>imitation</td>
+</tr>
+<tr class="even">
+<td><em>auctoritas</em></td>
+<td>autorité, garantie</td>
+</tr>
+<tr><td>παιδαγωγός / <em>paedagogus</em></td><td>esclave qui accompagne l’enfant à l’école et le surveille</td></tr><tr><td>γραμματιστής / <em>litterator</em></td><td>maître des premières lettres (lecture, écriture, calcul)</td></tr><tr><td><em>grammaticus</em> / <em>rhetor</em></td><td>maîtres du second et du troisième degré : explication des poètes, puis éloquence</td></tr><tr><td>ἐγκύκλιος παιδεία</td><td>culture générale commune, non encyclopédie</td></tr><tr><td><em>mos maiorum</em></td><td>coutume des ancêtres, norme de l’éducation romaine</td></tr><tr><td><em>agôgè</em> / éphébie</td><td>éducation collective spartiate / service civique et militaire athénien</td></tr></tbody>
+</table></div>
+<h1 id="ouvrages-a-consulter-par-priorite" class="h1">Ouvrages à consulter, par priorité</h1>
+<ul>
+<li>H.-I. Marrou, <em>Histoire de l’éducation dans l’Antiquité</em>, 2
+t. : parties II.B et III.</li>
+<li><em>Transmettre les savoirs dans les mondes hellénistique et
+romain</em>, PUR, 2010 : méthodes, traités, savoirs techniques.</li>
+<li>C. Jacob, <em>Des Mondes lettrés aux Lieux de savoir</em>, 2018 :
+bibliothèques, supports, érudition.</li>
+<li>B. Legras, <em>Éducation et culture dans le monde grec</em>, 2002 :
+acteurs et modes d’éducation.</li>
+</ul>
+<p>Les chapitres pertinents et la table des matières suffisent pour compléter la fiche.</p>
+
+</div></main></div></div>
+<button type="button" class="totop" id="totop" hidden>↑ Haut</button>
+<script>
+(function(){
+  var drawer=document.getElementById('drawer');
+  var main=document.getElementById('top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(id){
+    var el=document.getElementById(id); if(!el) return;
+    var y=el.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop-12;
+    main.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a){
+      e.preventDefault();
+      drawer.classList.remove('on');
+      go(a.getAttribute('href').slice(1));
+      return;
+    }
+    var t=e.target.closest&&e.target.closest('.tog');
+    if(t){
+      var li=t.closest('li'); var o=li.classList.toggle('open');
+      t.setAttribute('aria-expanded',o?'true':'false');
+    }
+  });
+  document.getElementById('openToc').addEventListener('click',function(){drawer.classList.add('on')});
+  document.getElementById('closeToc').addEventListener('click',function(){drawer.classList.remove('on')});
+  drawer.addEventListener('click',function(e){if(e.target===drawer) drawer.classList.remove('on')});
+
+  var heads=[].slice.call(document.querySelectorAll('h1.h1,h2.h2,h3.h3,h4.h4'));
+  var links={};
+  [].forEach.call(document.querySelectorAll('.toc a'),function(a){
+    var id=a.getAttribute('data-id'); (links[id]=links[id]||[]).push(a);
+  });
+  var cur=document.getElementById('curSec'), totop=document.getElementById('totop');
+  var lastId=null;
+  function clearActive(){[].forEach.call(document.querySelectorAll('.toc a.active'),function(a){a.classList.remove('active')})}
+  function setActive(id){
+    if(id===lastId) return; lastId=id;
+    clearActive();
+    (links[id]||[]).forEach(function(a){
+      a.classList.add('active');
+      var li=a.closest('li');
+      while(li){
+        if(li.classList.contains('hk')){li.classList.add('open');var b=li.querySelector(':scope>.row>.tog'); if(b) b.setAttribute('aria-expanded','true');}
+        li=li.parentElement&&li.parentElement.closest('li');
+      }
+    });
+    var h=document.getElementById(id); cur.textContent=h?h.textContent.replace(/\s+/g,' ').trim():'';
+    var box=document.querySelector('.side'), act=box&&box.querySelector('a.active');
+    if(act&&box.offsetParent!==null){
+      var r=act.getBoundingClientRect(), br=box.getBoundingClientRect();
+      if(r.top<br.top+40||r.bottom>br.bottom-40) box.scrollTop+=r.top-br.top-br.height/3;
+    }
+  }
+  function onScroll(){
+    totop.hidden = main.scrollTop<600;
+    var mt=main.getBoundingClientRect().top, best=null;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top-mt<=90) best=heads[i]; else break;
+    }
+    if(best) setActive(best.id); else { lastId=null; cur.textContent=''; clearActive(); }
+  }
+  var tick=false;
+  main.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})} },{passive:true});
+  totop.addEventListener('click',function(){main.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  onScroll();
+})();
+</script>
+</body></html>

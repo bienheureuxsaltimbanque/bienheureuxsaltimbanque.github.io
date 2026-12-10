@@ -1,0 +1,317 @@
+<!doctype html><html lang="fr"><head><title>Reconnaître les vases grecs</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Mise en page : colonne de lecture + sommaire latéral fixe ; titres en bleu de travail, citations en rouge, dates surlignées en jaune. */
+:root{
+  --bg:#f4f5f8; --surface:#ffffff; --ink:#1d2431; --muted:#5d6676; --rule:#d9dde6;
+  --title:#17315c; --band:#17315c; --band-ink:#f3f6fb; --h3:#0b6b73; --h4:#3a4a68;
+  --quote:#9e2230; --quote-bg:#fbeef0; --quote-rule:#c9414f;
+  --date-bg:#ffe28a; --date-ink:#463300;
+  --note-bg:#eef1f7;
+  --t-add:#0b6b73; --t-fix:#6a3fa0; --t-check:#b2470f; --t-ok:#2b7a3d;
+  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+    --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+    --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+    --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+    --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+  --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+  --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+  --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+  --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;padding:0;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+*{box-sizing:border-box}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--h3);outline-offset:2px}
+
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1000px){
+  .shell{grid-template-columns:20rem minmax(0,1fr);gap:0}
+}
+
+/* sommaire latéral */
+.side{display:none}
+@media (min-width:1000px){
+  .side{display:block;height:100%;overflow-y:auto;padding:1.5rem .75rem 1.5rem 24px;border-right:1px solid var(--rule);font-family:var(--f-head);font-size:1.02rem;scrollbar-width:thin}
+}
+.side .brand{font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);font-size:.95rem;margin-bottom:.6rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:.9rem;border-left:1px solid var(--rule);margin-left:.45rem;display:none}
+.toc li.open>ul{display:block}
+.toc .row{display:flex;align-items:flex-start;gap:.15rem}
+.toc a{text-decoration:none;color:var(--ink);padding:.18rem .4rem;border-radius:4px;line-height:1.3;display:block;flex:1;min-width:0}
+.toc a:hover{background:var(--note-bg)}
+.toc a.active{background:var(--band);color:var(--band-ink)}
+.toc li.l1>.row>a{font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--title);margin-top:.5rem}
+.toc li.l1>.row>a.active{color:var(--band-ink)}
+.toc li.l2>.row>a{font-weight:600}
+.toc li.l4>.row>a{font-size:.95em;color:var(--muted)}
+.tog{all:unset;cursor:pointer;width:1.3rem;height:1.5rem;flex:none;display:grid;place-items:center;color:var(--muted)}
+.tog::before{content:"";width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.toc li.open>.row>.tog::before{transform:rotate(45deg)}
+.toc li:not(.hk)>.row{padding-left:1.3rem}
+
+/* barre mobile */
+.bar{flex:none;z-index:20;display:flex;gap:.7rem;align-items:center;background:var(--bg);border-bottom:1px solid var(--rule);padding:.55rem 16px;font-family:var(--f-head)}
+.bar button{all:unset;cursor:pointer;background:var(--band);color:var(--band-ink);padding:.3rem .8rem;border-radius:5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem}
+.bar .cur{color:var(--muted);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1000px){.bar{display:none}}
+.drawer{position:fixed;inset:0;z-index:30;display:none;background:rgba(10,14,22,.55)}
+.drawer.on{display:block}
+.drawer .panel{position:absolute;inset:0 auto 0 0;width:min(88vw,24rem);background:var(--surface);overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));padding-top:calc(1rem + env(safe-area-inset-top,0px));font-family:var(--f-head);font-size:1.08rem}
+.drawer .close{all:unset;cursor:pointer;float:right;font-family:var(--f-head);font-weight:600;color:var(--muted);padding:.2rem .5rem}
+
+/* contenu */
+main{min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding-block:1.5rem 5rem;padding-inline:16px}
+.doc{max-width:52rem;margin-inline:auto}
+@media (min-width:1000px){main{padding-inline:40px}}
+.cover{background:var(--band);color:var(--band-ink);padding:clamp(1.6rem,5vw,3.2rem);border-radius:6px;margin-bottom:2.2rem}
+.cover .kick{font-family:var(--f-head);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;opacity:.8}
+.cover h1{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:clamp(2.6rem,9vw,5rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:.6rem 0 .8rem;text-wrap:balance}
+.cover .sub{font-family:var(--f-head);font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:500;line-height:1.2;text-wrap:balance}
+.cover .span{display:inline-block;margin-top:1.2rem;font-family:var(--f-head);font-weight:700;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:.04em;background:var(--date-bg);color:var(--date-ink);padding:.05em .45em;border-radius:3px}
+.cover .meta{margin-top:1.4rem;font-size:.95rem;line-height:1.5;opacity:.9;display:grid;gap:.15rem}
+
+.sommaire{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.2rem 1.4rem 1.4rem;margin-bottom:2.2rem}
+.sommaire h2.stitle{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--title);margin-bottom:.2rem}
+.sommaire .hint{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+.sommaire ul{list-style:none;margin:0;padding:0}
+.sommaire ul ul{padding-left:1.1rem}
+.sommaire li{margin:0}
+.sommaire a{display:block;text-decoration:none;padding:.12rem 0;line-height:1.35;font-size:.98rem;text-wrap:pretty}
+.sommaire a:hover{color:var(--quote);text-decoration:underline}
+.sommaire li.l1>.row>a{font-family:var(--f-head);font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--title);margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.5rem}
+.sommaire>ul>li:first-child>.row>a{border-top:0;margin-top:.2rem}
+.sommaire li.l2>.row>a{font-family:var(--f-head);font-weight:600;font-size:1.1rem;margin-top:.15rem}
+.sommaire li.l3>.row>a{color:var(--h3);font-size:.95rem}
+
+h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:4.2rem;font-family:var(--f-head);text-wrap:balance;line-height:1.12}
+@media (min-width:1000px){h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:1.5rem}}
+h1.h1{background:var(--band);color:var(--band-ink);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.7rem,4.6vw,2.5rem);padding:.55em .7em;border-radius:5px;margin:3.4rem 0 1.2rem}
+h1.h1+h1.h1{margin-top:-.6rem;background:transparent;color:var(--title);padding:0 0 .4em;border-bottom:2px solid var(--title);border-radius:0;font-size:clamp(1.4rem,3.6vw,1.9rem)}
+h2.h2{color:var(--title);font-weight:700;font-size:clamp(1.55rem,3.6vw,2.05rem);margin:2.8rem 0 .9rem;padding-bottom:.25em;border-bottom:3px solid var(--title)}
+h3.h3{color:var(--h3);font-weight:700;font-size:clamp(1.3rem,3vw,1.6rem);margin:2.1rem 0 .6rem}
+h4.h4{color:var(--h4);font-weight:600;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;margin:1.6rem 0 .3rem}
+h4.h4::before{content:"";display:inline-block;width:.55em;height:.55em;background:var(--quote-rule);margin-right:.55em;border-radius:1px;vertical-align:.05em}
+main p,main li{max-width:68ch;text-wrap:pretty}
+main p{margin:.75rem 0}
+main ul{margin:.6rem 0 1rem;padding-left:1.25rem}
+main li{margin:.4rem 0}
+main li::marker{color:var(--quote-rule)}
+main li.grp{list-style:none;margin-left:-1.25rem;margin-top:1.1rem;font-family:var(--f-head);font-size:1.15rem}
+strong{font-weight:600}
+
+.date{background:var(--date-bg);color:var(--date-ink);padding:0 .28em;border-radius:3px;font-weight:600;white-space:nowrap;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.iq{color:var(--quote)}
+
+figure.cite{margin:1.5rem 0;max-width:62ch;background:var(--quote-bg);border-left:4px solid var(--quote-rule);border-radius:0 6px 6px 0;padding:.9rem 1.2rem}
+figure.cite blockquote{margin:0;color:var(--quote);font-style:italic;font-size:1.06rem}
+figure.cite blockquote p{margin:.4rem 0;max-width:none}
+figure.cite figcaption{margin-top:.55rem;font-family:var(--f-head);font-size:.98rem;letter-spacing:.04em;color:var(--muted);text-transform:none;line-height:1.35}
+figure.cite figcaption::before{content:"— ";color:var(--quote-rule)}
+aside.note{max-width:68ch;margin:1rem 0;background:var(--note-bg);border-radius:6px;padding:.7rem 1rem;color:var(--muted);font-style:italic;font-size:.98rem}
+
+.tag{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .2em;border-radius:50%;font-size:.78em;font-style:normal;font-weight:700;border:1.5px solid currentColor;vertical-align:.08em;line-height:1;cursor:help}
+.tag.add{color:var(--t-add)}.tag.fix{color:var(--t-fix)}.tag.check{color:var(--t-check)}.tag.ok{color:var(--t-ok)}
+
+.tbl{overflow-x:auto;margin:1.2rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+th{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;text-align:left;background:var(--band);color:var(--band-ink);padding:.55rem .8rem;white-space:nowrap}
+td{padding:.5rem .8rem;border-top:1px solid var(--rule);vertical-align:top;min-width:9rem}
+tbody tr:nth-child(even){background:var(--note-bg)}
+
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;all:unset;cursor:pointer;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--band);color:var(--band-ink);font-family:var(--f-head);font-weight:700;padding:.45rem .8rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:.95rem;letter-spacing:.04em}
+.totop[hidden]{display:none!important}
+</style>
+
+<style>
+/* Ajouts propres au chapitre 3 : remarques de vérification et compléments des livres */
+.vf{color:var(--muted);font-style:italic;font-size:.9em}
+.vf .tag{margin-right:.2em;font-style:normal;cursor:default}
+li.comp{list-style:none;margin-left:-1.25rem;margin-top:.9rem;padding:.6rem .95rem;max-width:68ch;background:var(--note-bg);border-left:4px solid var(--t-add);border-radius:0 6px 6px 0}
+li.comp::marker{content:""}
+.clab{font-family:var(--f-head);font-weight:700;letter-spacing:.03em;color:var(--t-add)}
+.clab .tag{cursor:default}
+td .tag{cursor:default}
+</style><style>
+main ol{margin:.6rem 0 1rem;padding-left:1.4rem}main ol li::marker{color:var(--quote-rule)}
+h1 .iq,h2 .iq,h3 .iq{color:inherit}
+aside.note.m{font-style:normal;color:var(--ink);border-left:4px solid var(--h3);max-width:none}
+aside.note.m p{margin:.5rem 0;max-width:none}
+details{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.5rem .9rem;margin:.6rem 0;max-width:68ch}
+summary{cursor:pointer;font-family:var(--f-head);font-weight:600;font-size:1.1rem;color:var(--title)}
+.tbl table{min-width:38rem}
+</style><style>
+figure.vase{margin:1.2rem 0;max-width:68ch}
+figure.vase img,figure:not(.cite) img{display:block;max-width:100%;max-height:26rem;width:auto;height:auto;margin:0 auto;border-radius:6px;background:var(--surface)}
+figure:not(.cite) figcaption{margin-top:.5rem;font-family:var(--f-head);font-size:.98rem;letter-spacing:.03em;color:var(--muted);line-height:1.35;text-align:center}
+figure:not(.cite) figcaption a{color:inherit}
+</style>
+</head><style>figure{margin:1.2rem 0;max-width:68ch}blockquote{margin:0;padding:.7rem 1rem;background:var(--quote-bg);color:var(--quote);border-left:4px solid var(--quote-rule);font-style:italic}figure p{margin:.5rem 0}</style>
+<body>
+<div class="app">
+<div class="bar"><button type="button" id="openToc" aria-haspopup="dialog">☰ Sommaire</button><span class="cur" id="curSec"></span></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Sommaire"><div class="panel"><button class="close" type="button" id="closeToc">Fermer ✕</button><div class="brand" style="font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin-bottom:.6rem">Sommaire</div><nav class="toc" id="tocDrawer"><ul><li class="l1"><div class="row"><a href="#v0" data-id="v0">Amphore panathénaïque</a></div></li><li class="l1"><div class="row"><a href="#v1" data-id="v1">Amphore à col</a></div></li><li class="l1"><div class="row"><a href="#v2" data-id="v2">Cratère à colonnettes</a></div></li><li class="l1"><div class="row"><a href="#v3" data-id="v3">Cratère à volutes</a></div></li><li class="l1"><div class="row"><a href="#v4" data-id="v4">Cratère en calice</a></div></li><li class="l1"><div class="row"><a href="#v5" data-id="v5">Canthare</a></div></li><li class="l1"><div class="row"><a href="#v6" data-id="v6">Kyathos</a></div></li><li class="l1"><div class="row"><a href="#v7" data-id="v7">Skyphos</a></div></li><li class="l1"><div class="row"><a href="#v8" data-id="v8">Kylix</a></div></li><li class="l1"><div class="row"><a href="#v9" data-id="v9">Hydrie</a></div></li><li class="l1"><div class="row"><a href="#v10" data-id="v10">Kalpis</a></div></li><li class="l1"><div class="row"><a href="#v11" data-id="v11">Psykter</a></div></li></ul></nav></div></div>
+<div class="shell">
+<aside class="side" aria-label="Sommaire"><div class="brand">Sommaire</div><nav class="toc" id="tocSide"><ul><li class="l1"><div class="row"><a href="#v0" data-id="v0">Amphore panathénaïque</a></div></li><li class="l1"><div class="row"><a href="#v1" data-id="v1">Amphore à col</a></div></li><li class="l1"><div class="row"><a href="#v2" data-id="v2">Cratère à colonnettes</a></div></li><li class="l1"><div class="row"><a href="#v3" data-id="v3">Cratère à volutes</a></div></li><li class="l1"><div class="row"><a href="#v4" data-id="v4">Cratère en calice</a></div></li><li class="l1"><div class="row"><a href="#v5" data-id="v5">Canthare</a></div></li><li class="l1"><div class="row"><a href="#v6" data-id="v6">Kyathos</a></div></li><li class="l1"><div class="row"><a href="#v7" data-id="v7">Skyphos</a></div></li><li class="l1"><div class="row"><a href="#v8" data-id="v8">Kylix</a></div></li><li class="l1"><div class="row"><a href="#v9" data-id="v9">Hydrie</a></div></li><li class="l1"><div class="row"><a href="#v10" data-id="v10">Kalpis</a></div></li><li class="l1"><div class="row"><a href="#v11" data-id="v11">Psykter</a></div></li></ul></nav></aside>
+<main id="top"><div class="doc">
+<header class="cover"><div class="kick">Culture antique</div><h1>Les vases grecs</h1><div class="sub">Formes, images et usages des types surlignés</div></header>
+<nav class="sommaire"><h2 class="stitle">Sommaire détaillé</h2><ul><li class="l1"><div class="row"><a href="#v0" data-id="v0">Amphore panathénaïque</a></div></li><li class="l1"><div class="row"><a href="#v1" data-id="v1">Amphore à col</a></div></li><li class="l1"><div class="row"><a href="#v2" data-id="v2">Cratère à colonnettes</a></div></li><li class="l1"><div class="row"><a href="#v3" data-id="v3">Cratère à volutes</a></div></li><li class="l1"><div class="row"><a href="#v4" data-id="v4">Cratère en calice</a></div></li><li class="l1"><div class="row"><a href="#v5" data-id="v5">Canthare</a></div></li><li class="l1"><div class="row"><a href="#v6" data-id="v6">Kyathos</a></div></li><li class="l1"><div class="row"><a href="#v7" data-id="v7">Skyphos</a></div></li><li class="l1"><div class="row"><a href="#v8" data-id="v8">Kylix</a></div></li><li class="l1"><div class="row"><a href="#v9" data-id="v9">Hydrie</a></div></li><li class="l1"><div class="row"><a href="#v10" data-id="v10">Kalpis</a></div></li><li class="l1"><div class="row"><a href="#v11" data-id="v11">Psykter</a></div></li></ul></nav>
+<p>Les sujets varient d’un vase à l’autre : la forme ne détermine pas le décor. Les exemples cités viennent de mes connaissances et sont à vérifier.</p>
+<h1 id="v0" class="h1">Amphore panathénaïque</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Panathenaic_amphora_BM_B130.jpg?width=800" alt="Amphore panathénaïque" referrerpolicy="no-referrer" loading="lazy"><figcaption>Amphore panathénaïque à figures noires, groupe de Burgon, British Museum B130 (<a href="https://commons.wikimedia.org/wiki/File:Panathenaic_amphora_BM_B130.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Panathenaic%20amphora&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v0g">Graphismes habituels</h2><p>Athéna armée, lance levée, entre deux colonnes souvent surmontées de coqs, avec l’inscription « des prix d’Athènes ». Au revers, l’épreuve récompensée : course, lutte, char.</p>
+<h2 class="h2" id="v0a">Analyse</h2><p>La formule est codifiée et reste à figures noires bien après l’apparition de la figure rouge : l’image garantit l’origine officielle du prix. La face A dit la cité et la déesse, la face B l’exploit.</p>
+<h2 class="h2" id="v0c">Usage et don</h2><p>Remplie d’huile des oliviers sacrés, elle est donnée par la cité aux vainqueurs des Panathénées. L’huile pouvait être revendue, le vase conservé, consacré dans un sanctuaire ou déposé dans une tombe.</p>
+<h1 id="v1" class="h1">Amphore à col</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Group_of_W%C3%BCrzburg_199_-_Black-Figure_Neck-Amphora_-_Walters_4818_-_Side_A.jpg?width=800" alt="Amphore à col" referrerpolicy="no-referrer" loading="lazy"><figcaption>Amphore à col à figures noires, Groupe de Würzburg 199, Walters Art Museum (<a href="https://commons.wikimedia.org/wiki/File:Group_of_W%C3%BCrzburg_199_-_Black-Figure_Neck-Amphora_-_Walters_4818_-_Side_A.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Greek%20neck-amphora&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v1g">Graphismes habituels</h2><p>Palmettes et lotus sur le col, scène principale sur la panse : combats, héros, Dionysos, départs de guerriers.</p>
+<h2 class="h2" id="v1a">Analyse</h2><p>Le décor suit l’architecture du vase : ornement au col, récit sur la partie large. Exékias y a peint Achille tuant Penthésilée (British Museum), où l’échange des regards concentre le drame.</p>
+<h2 class="h2" id="v1c">Usage et don</h2><p>Conservation du vin, de l’huile ou d’autres denrées. Beaucoup d’exemplaires attiques ont été exportés en Étrurie et retrouvés dans des tombes.</p>
+<h1 id="v2" class="h1">Cratère à colonnettes</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta_column-krater_%28bowl_for_mixing_wine_and_water%29_MET_DP138648.jpg?width=800" alt="Cratère à colonnettes" referrerpolicy="no-referrer" loading="lazy"><figcaption>Cratère à colonnettes attribué à Myson, Metropolitan Museum (<a href="https://commons.wikimedia.org/wiki/File:Terracotta_column-krater_%28bowl_for_mixing_wine_and_water%29_MET_DP138648.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Column%20krater&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v2g">Graphismes habituels</h2><p>Scènes encadrées en panneau, souvent bordées de lierre : banquet, cortège joyeux, cavaliers, Dionysos. Frises d’animaux sur certains bords.</p>
+<h2 class="h2" id="v2a">Analyse</h2><p>Le lierre, plante de Dionysos, accorde le cadre à l’usage. Le panneau offre une image lisible de loin par les convives.</p>
+<h2 class="h2" id="v2c">Usage et don</h2><p>Au banquet, on y mêle le vin et l’eau avant de servir. Le mélange réglé distingue le buveur grec civilisé de celui qui boit le vin pur.</p>
+<h1 id="v3" class="h1">Cratère à volutes</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Attic_Black-Figure_Volute-Krater,_known_as_the_Francois_vase,_ca._570-565_BCE.jpg?width=800" alt="Cratère à volutes : le vase François" referrerpolicy="no-referrer" loading="lazy"><figcaption>Cratère à volutes : le vase François (Klitias et Ergotimos), Florence (<a href="https://commons.wikimedia.org/wiki/File:Attic_Black-Figure_Volute-Krater,_known_as_the_Francois_vase,_ca._570-565_BCE.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Volute%20krater&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v3g">Graphismes habituels</h2><p>Grandes compositions mythologiques en frises ou en registres. En Italie du Sud, des scènes funéraires montrent souvent le défunt dans un petit édifice.</p>
+<h2 class="h2" id="v3a">Analyse</h2><p>Le vase François (vers 570, Klitias et Ergotimos) superpose des registres, dont les noces de Pélée et Thétis : une véritable bibliothèque d’images, avec les noms écrits.</p>
+<h2 class="h2" id="v3c">Usage et don</h2><p>Vase de prestige pour le banquet. En Apulie, de très grands exemplaires ont une destination funéraire.</p>
+<h1 id="v4" class="h1">Cratère en calice</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Euphronios_krater_side_A_MET_L.2006.10.jpg?width=800" alt="Cratère en calice d’Euphronios" referrerpolicy="no-referrer" loading="lazy"><figcaption>Cratère en calice d’Euphronios, face A : Sarpédon emporté par Sommeil et Mort (<a href="https://commons.wikimedia.org/wiki/File:Euphronios_krater_side_A_MET_L.2006.10.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Calyx%20krater&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v4g">Graphismes habituels</h2><p>Deux grandes faces dégagées, avec de vastes scènes à figures rouges : mythe, guerre, banquet.</p>
+<h2 class="h2" id="v4a">Analyse</h2><p>Les parois évasées offrent un large champ. Euphronios (vers 515) y montre Sarpédon mort emporté par Sommeil et Mort : la grande composition célèbre la belle mort héroïque.</p>
+<h2 class="h2" id="v4c">Usage et don</h2><p>Mélange du vin et de l’eau au centre du banquet ; certains finissent comme mobilier de tombe.</p>
+<h1 id="v5" class="h1">Canthare</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Greek_-_Red-Figure_Kantharos_%28Drinking_Vessel%29_with_Female_Head_-_Walters_482764_-_View_A.jpg?width=800" alt="Canthare" referrerpolicy="no-referrer" loading="lazy"><figcaption>Canthare apulien à figures rouges, Walters Art Museum (<a href="https://commons.wikimedia.org/wiki/File:Greek_-_Red-Figure_Kantharos_%28Drinking_Vessel%29_with_Female_Head_-_Walters_482764_-_View_A.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Kantharos&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v5g">Graphismes habituels</h2><p>Décor dionysiaque, satyres, ménades, parfois des têtes modelées. Le canthare est aussi lui-même représenté dans la main de Dionysos.</p>
+<h2 class="h2" id="v5a">Analyse</h2><p>La forme est un signe : sur une image, elle aide à identifier le dieu. Les hautes anses lui donnent une allure cérémonielle.</p>
+<h2 class="h2" id="v5c">Usage et don</h2><p>Boire et faire des libations ; offrande dans les sanctuaires et les tombes, en lien avec Dionysos et les morts héroïsés.</p>
+<h1 id="v6" class="h1">Kyathos</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Greek_-_Black-figure_Kyathos_-_Walters_48219_-_Side_A.jpg?width=800" alt="Kyathos" referrerpolicy="no-referrer" loading="lazy"><figcaption>Kyathos attique à figures noires, Walters Art Museum (<a href="https://commons.wikimedia.org/wiki/File:Greek_-_Black-figure_Kyathos_-_Walters_48219_-_Side_A.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Kyathos%20Greek%20pottery&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v6g">Graphismes habituels</h2><p>Souvent à figures noires, avec de grands yeux encadrant une figure, des scènes dionysiaques.</p>
+<h2 class="h2" id="v6a">Analyse</h2><p>Les yeux transforment l’objet en visage ou en masque et peuvent avoir une valeur protectrice ; leur sens reste discuté.</p>
+<h2 class="h2" id="v6c">Usage et don</h2><p>Il puise le vin dans le cratère pour remplir les coupes. Plusieurs productions attiques visaient la clientèle étrusque.</p>
+<h1 id="v7" class="h1">Skyphos</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Escifo_con_lechuza_%28M.A.N.%29.jpg?width=800" alt="Skyphos à la chouette" referrerpolicy="no-referrer" loading="lazy"><figcaption>Skyphos à la chouette entre deux rameaux d’olivier, Museo Arqueológico Nacional, Madrid (<a href="https://commons.wikimedia.org/wiki/File:Escifo_con_lechuza_%28M.A.N.%29.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Skyphos&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v7g">Graphismes habituels</h2><p>Une figure ou une petite scène par face. Un type fréquent montre une chouette entre des rameaux d’olivier.</p>
+<h2 class="h2" id="v7a">Analyse</h2><p>La chouette et l’olivier renvoient à Athéna et à Athènes. Un skyphos de Chiusi montre Pénélope pensive et Télémaque : l’image du savoir d’attente face au fils qui veut agir.</p>
+<h2 class="h2" id="v7c">Usage et don</h2><p>Vase à boire courant, au banquet comme au quotidien ; il sert aussi d’offrande.</p>
+<h1 id="v8" class="h1">Kylix</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta_kylix_%28drinking_cup%29_MET_DP274322.jpg?width=800" alt="Kylix, vue de profil" referrerpolicy="no-referrer" loading="lazy"><figcaption>Kylix signée par Hiéron, attribuée à Makron, vue de profil, Metropolitan Museum (<a href="https://commons.wikimedia.org/wiki/File:Terracotta_kylix_%28drinking_cup%29_MET_DP274322.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Kylix&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v8g">Graphismes habituels</h2><p>Médaillon intérieur, deux faces extérieures, parfois de grands yeux. Banquet, athlètes, amour, école, inscriptions louant la beauté d’un jeune (kalos).</p>
+<h2 class="h2" id="v8a">Analyse</h2><p>L’image intérieure apparaît à mesure que le vin baisse. La coupe de Douris à Berlin (vers 480) montre des leçons de musique et de lettres : un document essentiel pour ton cours sur l’éducation.</p>
+<h2 class="h2" id="v8c">Usage et don</h2><p>Coupe du banquet masculin, utilisée aussi pour le jeu du cottabe. Elle peut être offerte, notamment dans un contexte amoureux, consacrée ou enterrée.</p>
+<h1 id="v9" class="h1">Hydrie</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Black-figure_hydria_women_at_fountain_house_%28Boston_MFA_61.195%29_01.jpg?width=800" alt="Hydrie" referrerpolicy="no-referrer" loading="lazy"><figcaption>Hydrie à figures noires : femmes à la fontaine, Museum of Fine Arts, Boston (<a href="https://commons.wikimedia.org/wiki/File:Black-figure_hydria_women_at_fountain_house_%28Boston_MFA_61.195%29_01.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Hydria%20black-figure&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v9g">Graphismes habituels</h2><p>Femmes à la fontaine avec leurs hydries, scènes mythologiques, chars.</p>
+<h2 class="h2" id="v9a">Analyse</h2><p>Le vase représente parfois son propre usage. Les scènes de fontaine ne sont pas des photographies du quotidien : leur statut social est discuté.</p>
+<h2 class="h2" id="v9c">Usage et don</h2><p>Transport de l’eau, rituels ; réemploi comme urne de vote ou urne funéraire.</p>
+<h1 id="v10" class="h1">Kalpis</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Meidias_Painter_ARV_1313_5_the_Dioskuroi_raping_the_Leukippides_-_Herakles_in_the_garden_of_the_Hesperides_-_Athenian_tribal_heroes%2801%29.jpg?width=800" alt="Kalpis du Peintre de Meidias" referrerpolicy="no-referrer" loading="lazy"><figcaption>Hydrie (kalpis) du Peintre de Meidias, British Museum E 224 (<a href="https://commons.wikimedia.org/wiki/File:Meidias_Painter_ARV_1313_5_the_Dioskuroi_raping_the_Leukippides_-_Herakles_in_the_garden_of_the_Hesperides_-_Athenian_tribal_heroes%2801%29.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Kalpis%20hydria%20red-figure&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v10g">Graphismes habituels</h2><p>Figures rouges sur l’épaule et la panse : femmes, musique, mariage, mythes.</p>
+<h2 class="h2" id="v10a">Analyse</h2><p>La courbe continue permet une composition qui épouse le volume. L’hydrie du Peintre de Meidias (British Museum) étage l’enlèvement des filles de Leucippe dans un style très orné.</p>
+<h2 class="h2" id="v10c">Usage et don</h2><p>Même fonction que l’hydrie ; les beaux exemplaires accompagnent aussi les morts.</p>
+<h1 id="v11" class="h1">Psykter</h1>
+<figure class="vase"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Terracotta_psykter_%28vase_for_cooling_wine%29_MET_DP160649.jpg?width=800" alt="Psykter d’Oltos" referrerpolicy="no-referrer" loading="lazy"><figcaption>Psykter d’Oltos : hoplites chevauchant des dauphins, Metropolitan Museum (<a href="https://commons.wikimedia.org/wiki/File:Terracotta_psykter_%28vase_for_cooling_wine%29_MET_DP160649.jpg">Wikimedia Commons</a>)</figcaption></figure>
+<p><a href="https://commons.wikimedia.org/w/index.php?search=Psykter&title=Special:MediaSearch&type=image"><u>Voir des photos de ce type sur Wikimedia Commons</u></a></p>
+<h2 class="h2" id="v11g">Graphismes habituels</h2><p>Frise tout autour : satyres, banqueteurs, cavaliers. Douris peint des satyres aux jeux acrobatiques, Oltos des hoplites chevauchant des dauphins.</p>
+<h2 class="h2" id="v11a">Analyse</h2><p>Le décor circulaire n’a ni face ni revers. Plongé dans un cratère, le vase semble flotter, et les dauphins paraissent nager dans le vin : le peintre joue avec l’usage.</p>
+<h2 class="h2" id="v11c">Usage et don</h2><p>Accessoire raffiné du banquet pour rafraîchir le vin, produit surtout à la fin du VIe et au début du Ve siècle.</p>
+</div></main></div></div>
+<button type="button" class="totop" id="totop" hidden>↑ Haut</button>
+<script>
+(function(){
+  var drawer=document.getElementById('drawer');
+  var main=document.getElementById('top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(id){
+    var el=document.getElementById(id); if(!el) return;
+    var y=el.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop-12;
+    main.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a){
+      e.preventDefault();
+      drawer.classList.remove('on');
+      go(a.getAttribute('href').slice(1));
+      return;
+    }
+    var t=e.target.closest&&e.target.closest('.tog');
+    if(t){
+      var li=t.closest('li'); var o=li.classList.toggle('open');
+      t.setAttribute('aria-expanded',o?'true':'false');
+    }
+  });
+  document.getElementById('openToc').addEventListener('click',function(){drawer.classList.add('on')});
+  document.getElementById('closeToc').addEventListener('click',function(){drawer.classList.remove('on')});
+  drawer.addEventListener('click',function(e){if(e.target===drawer) drawer.classList.remove('on')});
+
+  var heads=[].slice.call(document.querySelectorAll('h1.h1,h2.h2,h3.h3,h4.h4'));
+  var links={};
+  [].forEach.call(document.querySelectorAll('.toc a'),function(a){
+    var id=a.getAttribute('data-id'); (links[id]=links[id]||[]).push(a);
+  });
+  var cur=document.getElementById('curSec'), totop=document.getElementById('totop');
+  var lastId=null;
+  function clearActive(){[].forEach.call(document.querySelectorAll('.toc a.active'),function(a){a.classList.remove('active')})}
+  function setActive(id){
+    if(id===lastId) return; lastId=id;
+    clearActive();
+    (links[id]||[]).forEach(function(a){
+      a.classList.add('active');
+      var li=a.closest('li');
+      while(li){
+        if(li.classList.contains('hk')){li.classList.add('open');var b=li.querySelector(':scope>.row>.tog'); if(b) b.setAttribute('aria-expanded','true');}
+        li=li.parentElement&&li.parentElement.closest('li');
+      }
+    });
+    var h=document.getElementById(id); cur.textContent=h?h.textContent.replace(/\s+/g,' ').trim():'';
+    var box=document.querySelector('.side'), act=box&&box.querySelector('a.active');
+    if(act&&box.offsetParent!==null){
+      var r=act.getBoundingClientRect(), br=box.getBoundingClientRect();
+      if(r.top<br.top+40||r.bottom>br.bottom-40) box.scrollTop+=r.top-br.top-br.height/3;
+    }
+  }
+  function onScroll(){
+    totop.hidden = main.scrollTop<600;
+    var mt=main.getBoundingClientRect().top, best=null;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top-mt<=90) best=heads[i]; else break;
+    }
+    if(best) setActive(best.id); else { lastId=null; cur.textContent=''; clearActive(); }
+  }
+  var tick=false;
+  main.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})} },{passive:true});
+  totop.addEventListener('click',function(){main.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  onScroll();
+})();
+</script>
+
+</body></html>

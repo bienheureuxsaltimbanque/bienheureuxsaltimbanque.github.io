@@ -1,0 +1,334 @@
+<!doctype html><html lang="fr"><head><title>Quatre œuvres : connaître et transmettre</title><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Spectral:ital,wght@0,400;0,600;1,400;1,600&display=swap">
+<style>
+/* Mise en page : colonne de lecture + sommaire latéral fixe ; titres en bleu de travail, citations en rouge, dates surlignées en jaune. */
+:root{
+  --bg:#f4f5f8; --surface:#ffffff; --ink:#1d2431; --muted:#5d6676; --rule:#d9dde6;
+  --title:#17315c; --band:#17315c; --band-ink:#f3f6fb; --h3:#0b6b73; --h4:#3a4a68;
+  --quote:#9e2230; --quote-bg:#fbeef0; --quote-rule:#c9414f;
+  --date-bg:#ffe28a; --date-ink:#463300;
+  --note-bg:#eef1f7;
+  --t-add:#0b6b73; --t-fix:#6a3fa0; --t-check:#b2470f; --t-ok:#2b7a3d;
+  --f-head:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Spectral",Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+    --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+    --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+    --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+    --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#11151c; --surface:#181e28; --ink:#e3e7ee; --muted:#9aa5b6; --rule:#2b3341;
+  --title:#a9c2ee; --band:#1f3a66; --band-ink:#f3f6fb; --h3:#74d0d7; --h4:#a8b6d2;
+  --quote:#f29aa4; --quote-bg:#2a1a1f; --quote-rule:#c9414f;
+  --date-bg:#5b4812; --date-ink:#ffe59c; --note-bg:#1d2431;
+  --t-add:#74d0d7; --t-fix:#c3a4f0; --t-check:#ff9d6b; --t-ok:#7fd194;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;padding:0;overflow:hidden}
+.app{height:100%;display:flex;flex-direction:column}
+*{box-sizing:border-box}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:2px solid var(--h3);outline-offset:2px}
+
+.shell{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr);gap:0}
+@media (min-width:1000px){
+  .shell{grid-template-columns:20rem minmax(0,1fr);gap:0}
+}
+
+/* sommaire latéral */
+.side{display:none}
+@media (min-width:1000px){
+  .side{display:block;height:100%;overflow-y:auto;padding:1.5rem .75rem 1.5rem 24px;border-right:1px solid var(--rule);font-family:var(--f-head);font-size:1.02rem;scrollbar-width:thin}
+}
+.side .brand{font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);font-size:.95rem;margin-bottom:.6rem}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc ul ul{padding-left:.9rem;border-left:1px solid var(--rule);margin-left:.45rem;display:none}
+.toc li.open>ul{display:block}
+.toc .row{display:flex;align-items:flex-start;gap:.15rem}
+.toc a{text-decoration:none;color:var(--ink);padding:.18rem .4rem;border-radius:4px;line-height:1.3;display:block;flex:1;min-width:0}
+.toc a:hover{background:var(--note-bg)}
+.toc a.active{background:var(--band);color:var(--band-ink)}
+.toc li.l1>.row>a{font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--title);margin-top:.5rem}
+.toc li.l1>.row>a.active{color:var(--band-ink)}
+.toc li.l2>.row>a{font-weight:600}
+.toc li.l4>.row>a{font-size:.95em;color:var(--muted)}
+.tog{all:unset;cursor:pointer;width:1.3rem;height:1.5rem;flex:none;display:grid;place-items:center;color:var(--muted)}
+.tog::before{content:"";width:.42rem;height:.42rem;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(-45deg);transition:transform .15s}
+.toc li.open>.row>.tog::before{transform:rotate(45deg)}
+.toc li:not(.hk)>.row{padding-left:1.3rem}
+
+/* barre mobile */
+.bar{flex:none;z-index:20;display:flex;gap:.7rem;align-items:center;background:var(--bg);border-bottom:1px solid var(--rule);padding:.55rem 16px;font-family:var(--f-head)}
+.bar button{all:unset;cursor:pointer;background:var(--band);color:var(--band-ink);padding:.3rem .8rem;border-radius:5px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:.95rem}
+.bar .cur{color:var(--muted);font-size:1rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+@media (min-width:1000px){.bar{display:none}}
+.drawer{position:fixed;inset:0;z-index:30;display:none;background:rgba(10,14,22,.55)}
+.drawer.on{display:block}
+.drawer .panel{position:absolute;inset:0 auto 0 0;width:min(88vw,24rem);background:var(--surface);overflow-y:auto;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom,0px));padding-top:calc(1rem + env(safe-area-inset-top,0px));font-family:var(--f-head);font-size:1.08rem}
+.drawer .close{all:unset;cursor:pointer;float:right;font-family:var(--f-head);font-weight:600;color:var(--muted);padding:.2rem .5rem}
+
+/* contenu */
+main{min-width:0;height:100%;overflow-y:auto;overscroll-behavior:contain;padding-block:1.5rem 5rem;padding-inline:16px}
+.doc{max-width:52rem;margin-inline:auto}
+@media (min-width:1000px){main{padding-inline:40px}}
+.cover{background:var(--band);color:var(--band-ink);padding:clamp(1.6rem,5vw,3.2rem);border-radius:6px;margin-bottom:2.2rem}
+.cover .kick{font-family:var(--f-head);letter-spacing:.14em;text-transform:uppercase;font-size:.95rem;opacity:.8}
+.cover h1{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:clamp(2.6rem,9vw,5rem);line-height:.95;letter-spacing:.01em;text-transform:uppercase;margin:.6rem 0 .8rem;text-wrap:balance}
+.cover .sub{font-family:var(--f-head);font-size:clamp(1.3rem,3.4vw,1.9rem);font-weight:500;line-height:1.2;text-wrap:balance}
+.cover .span{display:inline-block;margin-top:1.2rem;font-family:var(--f-head);font-weight:700;font-size:clamp(1.8rem,5vw,2.8rem);letter-spacing:.04em;background:var(--date-bg);color:var(--date-ink);padding:.05em .45em;border-radius:3px}
+.cover .meta{margin-top:1.4rem;font-size:.95rem;line-height:1.5;opacity:.9;display:grid;gap:.15rem}
+
+.sommaire{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:1.2rem 1.4rem 1.4rem;margin-bottom:2.2rem}
+.sommaire h2.stitle{all:unset;display:block;font-family:var(--f-head);font-weight:700;font-size:1.7rem;text-transform:uppercase;letter-spacing:.06em;color:var(--title);margin-bottom:.2rem}
+.sommaire .hint{color:var(--muted);font-size:.9rem;margin:0 0 .8rem}
+.sommaire ul{list-style:none;margin:0;padding:0}
+.sommaire ul ul{padding-left:1.1rem}
+.sommaire li{margin:0}
+.sommaire a{display:block;text-decoration:none;padding:.12rem 0;line-height:1.35;font-size:.98rem;text-wrap:pretty}
+.sommaire a:hover{color:var(--quote);text-decoration:underline}
+.sommaire li.l1>.row>a{font-family:var(--f-head);font-weight:700;font-size:1.25rem;letter-spacing:.04em;text-transform:uppercase;color:var(--title);margin-top:.9rem;border-top:1px solid var(--rule);padding-top:.5rem}
+.sommaire>ul>li:first-child>.row>a{border-top:0;margin-top:.2rem}
+.sommaire li.l2>.row>a{font-family:var(--f-head);font-weight:600;font-size:1.1rem;margin-top:.15rem}
+.sommaire li.l3>.row>a{color:var(--h3);font-size:.95rem}
+
+h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:4.2rem;font-family:var(--f-head);text-wrap:balance;line-height:1.12}
+@media (min-width:1000px){h1.h1,h2.h2,h3.h3,h4.h4{scroll-margin-top:1.5rem}}
+h1.h1{background:var(--band);color:var(--band-ink);font-weight:700;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.7rem,4.6vw,2.5rem);padding:.55em .7em;border-radius:5px;margin:3.4rem 0 1.2rem}
+h1.h1+h1.h1{margin-top:-.6rem;background:transparent;color:var(--title);padding:0 0 .4em;border-bottom:2px solid var(--title);border-radius:0;font-size:clamp(1.4rem,3.6vw,1.9rem)}
+h2.h2{color:var(--title);font-weight:700;font-size:clamp(1.55rem,3.6vw,2.05rem);margin:2.8rem 0 .9rem;padding-bottom:.25em;border-bottom:3px solid var(--title)}
+h3.h3{color:var(--h3);font-weight:700;font-size:clamp(1.3rem,3vw,1.6rem);margin:2.1rem 0 .6rem}
+h4.h4{color:var(--h4);font-weight:600;font-size:1.2rem;letter-spacing:.03em;text-transform:uppercase;margin:1.6rem 0 .3rem}
+h4.h4::before{content:"";display:inline-block;width:.55em;height:.55em;background:var(--quote-rule);margin-right:.55em;border-radius:1px;vertical-align:.05em}
+main p,main li{max-width:68ch;text-wrap:pretty}
+main p{margin:.75rem 0}
+main ul{margin:.6rem 0 1rem;padding-left:1.25rem}
+main li{margin:.4rem 0}
+main li::marker{color:var(--quote-rule)}
+main li.grp{list-style:none;margin-left:-1.25rem;margin-top:1.1rem;font-family:var(--f-head);font-size:1.15rem}
+strong{font-weight:600}
+
+.date{background:var(--date-bg);color:var(--date-ink);padding:0 .28em;border-radius:3px;font-weight:600;white-space:nowrap;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.iq{color:var(--quote)}
+
+figure.cite{margin:1.5rem 0;max-width:62ch;background:var(--quote-bg);border-left:4px solid var(--quote-rule);border-radius:0 6px 6px 0;padding:.9rem 1.2rem}
+figure.cite blockquote{margin:0;color:var(--quote);font-style:italic;font-size:1.06rem}
+figure.cite blockquote p{margin:.4rem 0;max-width:none}
+figure.cite figcaption{margin-top:.55rem;font-family:var(--f-head);font-size:.98rem;letter-spacing:.04em;color:var(--muted);text-transform:none;line-height:1.35}
+figure.cite figcaption::before{content:"— ";color:var(--quote-rule)}
+aside.note{max-width:68ch;margin:1rem 0;background:var(--note-bg);border-radius:6px;padding:.7rem 1rem;color:var(--muted);font-style:italic;font-size:.98rem}
+
+.tag{display:inline-grid;place-items:center;min-width:1.35em;height:1.35em;padding:0 .2em;border-radius:50%;font-size:.78em;font-style:normal;font-weight:700;border:1.5px solid currentColor;vertical-align:.08em;line-height:1;cursor:help}
+.tag.add{color:var(--t-add)}.tag.fix{color:var(--t-fix)}.tag.check{color:var(--t-check)}.tag.ok{color:var(--t-ok)}
+
+.tbl{overflow-x:auto;margin:1.2rem 0;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+table{border-collapse:collapse;width:100%;font-size:.95rem;line-height:1.45}
+th{font-family:var(--f-head);text-transform:uppercase;letter-spacing:.06em;font-size:.95rem;text-align:left;background:var(--band);color:var(--band-ink);padding:.55rem .8rem;white-space:nowrap}
+td{padding:.5rem .8rem;border-top:1px solid var(--rule);vertical-align:top;min-width:9rem}
+tbody tr:nth-child(even){background:var(--note-bg)}
+
+.totop{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:15;all:unset;cursor:pointer;position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--band);color:var(--band-ink);font-family:var(--f-head);font-weight:700;padding:.45rem .8rem;border-radius:999px;box-shadow:0 2px 10px rgba(0,0,0,.25);font-size:.95rem;letter-spacing:.04em}
+.totop[hidden]{display:none!important}
+</style>
+
+<style>
+/* Ajouts propres au chapitre 3 : remarques de vérification et compléments des livres */
+.vf{color:var(--muted);font-style:italic;font-size:.9em}
+.vf .tag{margin-right:.2em;font-style:normal;cursor:default}
+li.comp{list-style:none;margin-left:-1.25rem;margin-top:.9rem;padding:.6rem .95rem;max-width:68ch;background:var(--note-bg);border-left:4px solid var(--t-add);border-radius:0 6px 6px 0}
+li.comp::marker{content:""}
+.clab{font-family:var(--f-head);font-weight:700;letter-spacing:.03em;color:var(--t-add)}
+.clab .tag{cursor:default}
+td .tag{cursor:default}
+</style><style>
+main ol{margin:.6rem 0 1rem;padding-left:1.4rem}main ol li::marker{color:var(--quote-rule)}
+h1 .iq,h2 .iq,h3 .iq{color:inherit}
+aside.note.m{font-style:normal;color:var(--ink);border-left:4px solid var(--h3);max-width:none}
+aside.note.m p{margin:.5rem 0;max-width:none}
+details{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:.5rem .9rem;margin:.6rem 0;max-width:68ch}
+summary{cursor:pointer;font-family:var(--f-head);font-weight:600;font-size:1.1rem;color:var(--title)}
+.tbl table{min-width:38rem}
+</style></head><style>figure{margin:1.2rem 0;max-width:68ch}blockquote{margin:0;padding:.7rem 1rem;background:var(--quote-bg);color:var(--quote);border-left:4px solid var(--quote-rule);font-style:italic}figure p{margin:.5rem 0}</style>
+<body>
+<div class="app">
+<div class="bar"><button type="button" id="openToc" aria-haspopup="dialog">☰ Sommaire</button><span class="cur" id="curSec"></span></div>
+<div class="drawer" id="drawer" role="dialog" aria-label="Sommaire"><div class="panel"><button class="close" type="button" id="closeToc">Fermer ✕</button><div class="brand" style="font-family:var(--f-head);font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--title);margin-bottom:.6rem">Sommaire</div><nav class="toc" id="tocDrawer"><ul><li class="l1"><div class="row"><a href="#presentation" data-id="presentation">Présentation</a></div></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#hesiode-les-travaux-et-les-jours" data-id="hesiode-les-travaux-et-les-jours">Hésiode, Les Travaux et les Jours</a></div><ul><li class="l2"><div class="row"><a href="#une-autorite-venue-des-muses" data-id="une-autorite-venue-des-muses">Une autorité venue des Muses</a></div></li><li class="l2"><div class="row"><a href="#le-mythe-explique-avant-que-le-precepte-ordonne" data-id="le-mythe-explique-avant-que-le-precepte-ordonne">Le mythe explique avant que le précepte ordonne</a></div></li><li class="l2"><div class="row"><a href="#un-savoir-pratique-et-regle" data-id="un-savoir-pratique-et-regle">Un savoir pratique et réglé</a></div></li><li class="l2"><div class="row"><a href="#qui-peut-apprendre" data-id="qui-peut-apprendre">Qui peut apprendre ?</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees" data-id="citations-commentees">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#aristophane-les-nuees" data-id="aristophane-les-nuees">Aristophane, Les Nuées</a></div><ul><li class="l2"><div class="row"><a href="#la-nouvelle-ecole" data-id="la-nouvelle-ecole">La nouvelle école</a></div></li><li class="l2"><div class="row"><a href="#deux-discours-deux-educations" data-id="deux-discours-deux-educations">Deux discours, deux éducations</a></div></li><li class="l2"><div class="row"><a href="#socrate-un-temoignage-a-critiquer" data-id="socrate-un-temoignage-a-critiquer">Socrate : un témoignage à critiquer</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-2" data-id="citations-commentees-2">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#lucrece-de-la-nature-des-choses" data-id="lucrece-de-la-nature-des-choses">Lucrèce, De la nature des choses</a></div><ul><li class="l2"><div class="row"><a href="#le-maitre-et-le-disciple" data-id="le-maitre-et-le-disciple">Le maître et le disciple</a></div></li><li class="l2"><div class="row"><a href="#le-miel-et-labsinthe" data-id="le-miel-et-labsinthe">Le miel et l’absinthe</a></div></li><li class="l2"><div class="row"><a href="#faire-voir-linvisible" data-id="faire-voir-linvisible">Faire voir l’invisible</a></div></li><li class="l2"><div class="row"><a href="#traduire-et-expliquer-lorigine-des-savoirs" data-id="traduire-et-expliquer-lorigine-des-savoirs">Traduire et expliquer l’origine des savoirs</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-3" data-id="citations-commentees-3">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#ovide-lart-daimer-livre-i" data-id="ovide-lart-daimer-livre-i">Ovide, L’Art d’aimer, livre I</a></div><ul><li class="l2"><div class="row"><a href="#une-parodie-de-traite" data-id="une-parodie-de-traite">Une parodie de traité</a></div></li><li class="l2"><div class="row"><a href="#lautorite-de-lexperience" data-id="lautorite-de-lexperience">L’autorité de l’expérience</a></div></li><li class="l2"><div class="row"><a href="#la-culture-comme-moyen" data-id="la-culture-comme-moyen">La culture comme moyen</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-4" data-id="citations-commentees-4">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#comparer-les-quatre" data-id="comparer-les-quatre">Comparer les quatre</a></div><ul><li class="l2"><div class="row"><a href="#trois-rapprochements-utiles" data-id="trois-rapprochements-utiles">Trois rapprochements utiles</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#en-dissertation" data-id="en-dissertation">En dissertation</a></div><ul><li class="l2"><div class="row"><a href="#i-lenseignement-promet-dameliorer-la-vie" data-id="i-lenseignement-promet-dameliorer-la-vie">I. L’enseignement promet d’améliorer la vie</a></div></li><li class="l2"><div class="row"><a href="#ii-un-savoir-peut-aussi-narmer-que-linteret" data-id="ii-un-savoir-peut-aussi-narmer-que-linteret">II. Un savoir peut aussi n’armer que l’intérêt</a></div></li><li class="l2"><div class="row"><a href="#iii-tout-depend-de-lappropriation" data-id="iii-tout-depend-de-lappropriation">III. Tout dépend de l’appropriation</a></div></li></ul></li></ul></nav></div></div>
+<div class="shell">
+<aside class="side" aria-label="Sommaire"><div class="brand">Sommaire</div><nav class="toc" id="tocSide"><ul><li class="l1"><div class="row"><a href="#presentation" data-id="presentation">Présentation</a></div></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#hesiode-les-travaux-et-les-jours" data-id="hesiode-les-travaux-et-les-jours">Hésiode, Les Travaux et les Jours</a></div><ul><li class="l2"><div class="row"><a href="#une-autorite-venue-des-muses" data-id="une-autorite-venue-des-muses">Une autorité venue des Muses</a></div></li><li class="l2"><div class="row"><a href="#le-mythe-explique-avant-que-le-precepte-ordonne" data-id="le-mythe-explique-avant-que-le-precepte-ordonne">Le mythe explique avant que le précepte ordonne</a></div></li><li class="l2"><div class="row"><a href="#un-savoir-pratique-et-regle" data-id="un-savoir-pratique-et-regle">Un savoir pratique et réglé</a></div></li><li class="l2"><div class="row"><a href="#qui-peut-apprendre" data-id="qui-peut-apprendre">Qui peut apprendre ?</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees" data-id="citations-commentees">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#aristophane-les-nuees" data-id="aristophane-les-nuees">Aristophane, Les Nuées</a></div><ul><li class="l2"><div class="row"><a href="#la-nouvelle-ecole" data-id="la-nouvelle-ecole">La nouvelle école</a></div></li><li class="l2"><div class="row"><a href="#deux-discours-deux-educations" data-id="deux-discours-deux-educations">Deux discours, deux éducations</a></div></li><li class="l2"><div class="row"><a href="#socrate-un-temoignage-a-critiquer" data-id="socrate-un-temoignage-a-critiquer">Socrate : un témoignage à critiquer</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-2" data-id="citations-commentees-2">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#lucrece-de-la-nature-des-choses" data-id="lucrece-de-la-nature-des-choses">Lucrèce, De la nature des choses</a></div><ul><li class="l2"><div class="row"><a href="#le-maitre-et-le-disciple" data-id="le-maitre-et-le-disciple">Le maître et le disciple</a></div></li><li class="l2"><div class="row"><a href="#le-miel-et-labsinthe" data-id="le-miel-et-labsinthe">Le miel et l’absinthe</a></div></li><li class="l2"><div class="row"><a href="#faire-voir-linvisible" data-id="faire-voir-linvisible">Faire voir l’invisible</a></div></li><li class="l2"><div class="row"><a href="#traduire-et-expliquer-lorigine-des-savoirs" data-id="traduire-et-expliquer-lorigine-des-savoirs">Traduire et expliquer l’origine des savoirs</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-3" data-id="citations-commentees-3">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#ovide-lart-daimer-livre-i" data-id="ovide-lart-daimer-livre-i">Ovide, L’Art d’aimer, livre I</a></div><ul><li class="l2"><div class="row"><a href="#une-parodie-de-traite" data-id="une-parodie-de-traite">Une parodie de traité</a></div></li><li class="l2"><div class="row"><a href="#lautorite-de-lexperience" data-id="lautorite-de-lexperience">L’autorité de l’expérience</a></div></li><li class="l2"><div class="row"><a href="#la-culture-comme-moyen" data-id="la-culture-comme-moyen">La culture comme moyen</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-4" data-id="citations-commentees-4">Citations commentées</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#comparer-les-quatre" data-id="comparer-les-quatre">Comparer les quatre</a></div><ul><li class="l2"><div class="row"><a href="#trois-rapprochements-utiles" data-id="trois-rapprochements-utiles">Trois rapprochements utiles</a></div></li></ul></li><li class="l1 hk"><div class="row"><button class="tog" type="button" aria-label="Déplier" aria-expanded="false"></button><a href="#en-dissertation" data-id="en-dissertation">En dissertation</a></div><ul><li class="l2"><div class="row"><a href="#i-lenseignement-promet-dameliorer-la-vie" data-id="i-lenseignement-promet-dameliorer-la-vie">I. L’enseignement promet d’améliorer la vie</a></div></li><li class="l2"><div class="row"><a href="#ii-un-savoir-peut-aussi-narmer-que-linteret" data-id="ii-un-savoir-peut-aussi-narmer-que-linteret">II. Un savoir peut aussi n’armer que l’intérêt</a></div></li><li class="l2"><div class="row"><a href="#iii-tout-depend-de-lappropriation" data-id="iii-tout-depend-de-lappropriation">III. Tout dépend de l’appropriation</a></div></li></ul></li></ul></nav></aside>
+<main id="top"><div class="doc">
+<header class="cover"><div class="kick">Cours de culture antique</div><h1>Quatre œuvres</h1><div class="sub">Connaître et transmettre : Hésiode, Aristophane, Lucrèce, Ovide</div><div class="span">VIIIe s. av. J.-C. – Ier s. apr. J.-C.</div></header>
+<nav class="sommaire" aria-label="Sommaire détaillé"><h2 class="stitle">Sommaire détaillé</h2><p class="hint">Touche un titre pour aller directement à la section.</p><ul><li class="l1"><div class="row"><a href="#presentation" data-id="presentation">Présentation</a></div></li><li class="l1"><div class="row"><a href="#hesiode-les-travaux-et-les-jours" data-id="hesiode-les-travaux-et-les-jours">Hésiode, Les Travaux et les Jours</a></div><ul><li class="l2"><div class="row"><a href="#une-autorite-venue-des-muses" data-id="une-autorite-venue-des-muses">Une autorité venue des Muses</a></div></li><li class="l2"><div class="row"><a href="#le-mythe-explique-avant-que-le-precepte-ordonne" data-id="le-mythe-explique-avant-que-le-precepte-ordonne">Le mythe explique avant que le précepte ordonne</a></div></li><li class="l2"><div class="row"><a href="#un-savoir-pratique-et-regle" data-id="un-savoir-pratique-et-regle">Un savoir pratique et réglé</a></div></li><li class="l2"><div class="row"><a href="#qui-peut-apprendre" data-id="qui-peut-apprendre">Qui peut apprendre ?</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees" data-id="citations-commentees">Citations commentées</a></div></li></ul></li><li class="l1"><div class="row"><a href="#aristophane-les-nuees" data-id="aristophane-les-nuees">Aristophane, Les Nuées</a></div><ul><li class="l2"><div class="row"><a href="#la-nouvelle-ecole" data-id="la-nouvelle-ecole">La nouvelle école</a></div></li><li class="l2"><div class="row"><a href="#deux-discours-deux-educations" data-id="deux-discours-deux-educations">Deux discours, deux éducations</a></div></li><li class="l2"><div class="row"><a href="#socrate-un-temoignage-a-critiquer" data-id="socrate-un-temoignage-a-critiquer">Socrate : un témoignage à critiquer</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-2" data-id="citations-commentees-2">Citations commentées</a></div></li></ul></li><li class="l1"><div class="row"><a href="#lucrece-de-la-nature-des-choses" data-id="lucrece-de-la-nature-des-choses">Lucrèce, De la nature des choses</a></div><ul><li class="l2"><div class="row"><a href="#le-maitre-et-le-disciple" data-id="le-maitre-et-le-disciple">Le maître et le disciple</a></div></li><li class="l2"><div class="row"><a href="#le-miel-et-labsinthe" data-id="le-miel-et-labsinthe">Le miel et l’absinthe</a></div></li><li class="l2"><div class="row"><a href="#faire-voir-linvisible" data-id="faire-voir-linvisible">Faire voir l’invisible</a></div></li><li class="l2"><div class="row"><a href="#traduire-et-expliquer-lorigine-des-savoirs" data-id="traduire-et-expliquer-lorigine-des-savoirs">Traduire et expliquer l’origine des savoirs</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-3" data-id="citations-commentees-3">Citations commentées</a></div></li></ul></li><li class="l1"><div class="row"><a href="#ovide-lart-daimer-livre-i" data-id="ovide-lart-daimer-livre-i">Ovide, L’Art d’aimer, livre I</a></div><ul><li class="l2"><div class="row"><a href="#une-parodie-de-traite" data-id="une-parodie-de-traite">Une parodie de traité</a></div></li><li class="l2"><div class="row"><a href="#lautorite-de-lexperience" data-id="lautorite-de-lexperience">L’autorité de l’expérience</a></div></li><li class="l2"><div class="row"><a href="#la-culture-comme-moyen" data-id="la-culture-comme-moyen">La culture comme moyen</a></div></li><li class="l2"><div class="row"><a href="#citations-commentees-4" data-id="citations-commentees-4">Citations commentées</a></div></li></ul></li><li class="l1"><div class="row"><a href="#comparer-les-quatre" data-id="comparer-les-quatre">Comparer les quatre</a></div><ul><li class="l2"><div class="row"><a href="#trois-rapprochements-utiles" data-id="trois-rapprochements-utiles">Trois rapprochements utiles</a></div></li></ul></li><li class="l1"><div class="row"><a href="#en-dissertation" data-id="en-dissertation">En dissertation</a></div><ul><li class="l2"><div class="row"><a href="#i-lenseignement-promet-dameliorer-la-vie" data-id="i-lenseignement-promet-dameliorer-la-vie">I. L’enseignement promet d’améliorer la vie</a></div></li><li class="l2"><div class="row"><a href="#ii-un-savoir-peut-aussi-narmer-que-linteret" data-id="ii-un-savoir-peut-aussi-narmer-que-linteret">II. Un savoir peut aussi n’armer que l’intérêt</a></div></li><li class="l2"><div class="row"><a href="#iii-tout-depend-de-lappropriation" data-id="iii-tout-depend-de-lappropriation">III. Tout dépend de l’appropriation</a></div></li></ul></li></ul></nav>
+<h1 id="presentation" class="h1">Présentation</h1>
+
+<p>Hésiode, Aristophane, Lucrèce et Ovide mettent chacun en scène quelqu’un qui enseigne et quelqu’un qui doit apprendre. La question commune : <strong>que faut-il pour qu’un savoir passe, et que produit-il chez celui qui le reçoit ?</strong></p>
+<p><small>Ton cours mentionne les quatre œuvres. Les analyses qui le dépassent viennent de mes connaissances : les citations et les vers sont donnés de mémoire, les traductions sont personnelles : vérifie-les dans une édition.</small></p>
+<h1 id="hesiode-les-travaux-et-les-jours" class="h1">Hésiode, Les Travaux et les Jours</h1>
+<p><small>Grèce archaïque, <span class="date">vers 700 av. J.-C.</span> Poème en hexamètres.</small></p>
+<p>Après un conflit d’héritage, le poète s’adresse à son frère Persès pour le ramener au travail et à la justice. Le poème va des grands récits aux conseils pratiques : les deux Éris (la mauvaise querelle et la bonne émulation), Prométhée et Pandore, les cinq races, la justice, les travaux des champs, la navigation, puis les jours favorables ou néfastes.</p>
+<h2 id="une-autorite-venue-des-muses" class="h2">Une autorité venue des Muses</h2>
+<p>Hésiode avoue n’avoir presque jamais navigué, mais prétend pouvoir enseigner la navigation parce que les Muses l’inspirent (v. 646-662). C’est un cas net pour ta partie « Les sources » : l’autorité divine supplée l’expérience. À rapprocher de la <em>Théogonie</em>, où les Muses disent pouvoir aussi proférer des mensonges semblables au vrai.</p>
+<h2 id="le-mythe-explique-avant-que-le-precepte-ordonne" class="h2">Le mythe explique avant que le précepte ordonne</h2>
+<p>Prométhée et Pandore (v. 42-105) puis les races (v. 106-201) répondent à une question : pourquoi faut-il peiner ? C’est une explication <strong>étiologique</strong>, par un récit d’origine. Le conseil technique reçoit ainsi un fondement religieux et moral.</p>
+<h2 id="un-savoir-pratique-et-regle" class="h2">Un savoir pratique et réglé</h2>
+<p>Le moment de couper le bois, de labourer ou de moissonner se lit dans les astres, les oiseaux et les saisons. L’observation accumulée est mise en vers, forme qui aide à retenir dans une culture largement orale.</p>
+<h2 id="qui-peut-apprendre" class="h2">Qui peut apprendre ?</h2>
+<aside class="note m"><p>Aux vers 293-297, le meilleur comprend par lui-même, le bon écoute celui qui conseille bien, l’inutile ne fait ni l’un ni l’autre. L’enseignement suppose donc une disposition chez l’élève. Cela rejoint ton étude de cas sur la vertu et la position d’Isocrate sur les dons naturels.</p></aside>
+<p><strong>Limite à discuter :</strong> nous ne savons pas si Persès écoute, ni même quelle part de fiction entre dans ce personnage. Le destinataire nommé permet aussi de parler à tous.</p>
+
+<h2 id="citations-commentees" class="h2">Citations commentées</h2>
+<figure><blockquote lang="grc">ἐγὼ δέ κε Πέρσῃ ἐτήτυμα μυθησαίμην.</blockquote><p><span class="iq">« Pour moi, je voudrais dire à Persès des vérités. »</span><br><small>Travaux, v. 10</small></p><figcaption>Dès le prologue, Hésiode se pose en détenteur d’un discours vrai et désigne son élève. Zeus règle la justice, le poète instruit un homme.</figcaption></figure>
+<figure><blockquote lang="grc">τῆς δ’ ἀρετῆς ἱδρῶτα θεοὶ προπάροιθεν ἔθηκαν.</blockquote><p><span class="iq">« Devant l’excellence, les dieux ont placé la sueur. »</span><br><small>v. 289</small></p><figcaption>L’<em>aretè</em>, qui ici touche aussi à la réussite, ne se reçoit pas passivement : apprendre engage un effort.</figcaption></figure>
+<figure><blockquote lang="grc">οὗτος μὲν πανάριστος, ὃς αὐτὸς πάντα νοήσῃ […]<br>ἐσθλὸς δ’ αὖ καὶ κεῖνος ὃς εὖ εἰπόντι πίθηται.</blockquote><p><span class="iq">« Le meilleur de tous est celui qui comprend tout par lui-même ; bon aussi celui qui suit un bon conseil. »</span><br><small>v. 293 et 295</small></p><figcaption>La découverte personnelle passe avant la docilité, mais celle-ci garde une valeur : c’est la place du poème.</figcaption></figure>
+<figure><blockquote lang="grc">ἔργον δ’ οὐδὲν ὄνειδος, ἀεργίη δέ τ’ ὄνειδος.</blockquote><p><span class="iq">« Il n’y a pas de honte à travailler, la honte est de ne rien faire. »</span><br><small>v. 311</small></p><figcaption>La forme brève et symétrique se mémorise : la maxime est un instrument de transmission.</figcaption></figure>
+<figure><blockquote lang="grc">Μοῦσαι γάρ μ’ ἐδίδαξαν ἀθέσφατον ὕμνον ἀείδειν.</blockquote><p><span class="iq">« Car les Muses m’ont appris à chanter un chant merveilleux. »</span><br><small>v. 662</small></p><figcaption>Le maître a lui-même été élève. L’inspiration garantit ce que l’expérience de la mer ne garantit pas.</figcaption></figure>
+<h1 id="aristophane-les-nuees" class="h1">Aristophane, Les Nuées</h1>
+<p><small>Athènes, comédie jouée en <span class="date">423 av. J.-C.</span> Le texte conservé a été en partie remanié.</small></p>
+<p>Strepsiade, ruiné par les goûts équestres de son fils Phidippide, veut apprendre à ne pas payer ses dettes. Il entre au « pensoir » de Socrate. Trop oublieux pour réussir, il y envoie son fils, qui apprend très bien et finit par battre son père en démontrant qu’il en a le droit. Strepsiade incendie alors l’école.</p>
+<h2 id="la-nouvelle-ecole" class="h2">La nouvelle école</h2>
+<p>On y mène des recherches rendues ridicules, comme mesurer le saut d’une puce. Le savoir spéculatif paraît coupé de toute utilité, tandis que Strepsiade n’en attend qu’un profit immédiat. Voir « Savoirs spéculatifs et pratiques ».</p>
+<h2 id="deux-discours-deux-educations" class="h2">Deux discours, deux éducations</h2>
+<p>Le Raisonnement juste et le Raisonnement injuste s’affrontent (v. 889-1104). Le premier vante la discipline, la musique, le gymnase et la pudeur (à partir du v. 961). Le second l’emporte par l’habileté. La scène caricature l’<strong>antilogie</strong> de Protagoras, que ton encadré sur Marrou présente. La nostalgie de l’ancienne éducation est elle-même un lieu commun, et le Raisonnement juste n’est pas épargné par la moquerie.</p>
+<h2 id="socrate-un-temoignage-a-critiquer" class="h2">Socrate : un témoignage à critiquer</h2>
+<p>Le Socrate des <em>Nuées</em> tient du sophiste et du savant qui étudie la nature. Celui de Platon refuse de se dire détenteur d’un savoir et dans l’<em>Apologie</em> (18b-19c) il désigne cette comédie comme une source des préjugés contre lui. Compare avec le Ménon : la maïeutique fait découvrir, le pensoir fournit des armes.</p>
+<aside class="note m"><p>La pièce montre un savoir qui se transmet trop bien comme technique et pas du tout comme morale. Le fils retourne contre le père ce que le père a voulu lui faire apprendre.</p></aside>
+<p><strong>Limite :</strong> une comédie grossit les traits. Elle renseigne sur des inquiétudes athéniennes plus que sur le fonctionnement réel d’une école.</p>
+
+<h2 id="citations-commentees-2" class="h2">Citations commentées</h2>
+<figure><blockquote lang="grc">εἶναι παρ’ αὐτοῖς φασιν ἄμφω τὼ λόγω,<br>τὸν κρείττον’, ὅστις ἐστί, καὶ τὸν ἥττονα.</blockquote><p><span class="iq">« Il y a chez eux, dit-on, les deux raisonnements, le fort, quel qu’il soit, et le faible. »</span><br><small>Nuées, v. 112-113</small></p><figcaption>Strepsiade veut le faible pour gagner des causes injustes. Il choisit un savoir pour son rendement.</figcaption></figure>
+<figure><blockquote lang="grc">ἀεροβατῶ καὶ περιφρονῶ τὸν ἥλιον.</blockquote><p><span class="iq">« Je marche dans les airs et j’examine le soleil. »</span><br><small>v. 225</small></p><figcaption>Socrate apparaît suspendu dans une corbeille. Le verbe <em>periphronô</em> peut aussi suggérer le mépris : l’étude du ciel devient suspecte d’impiété.</figcaption></figure>
+<figure><blockquote lang="grc">λέξω τοίνυν τὴν ἀρχαίαν παιδείαν ὡς διέκειτο.</blockquote><p><span class="iq">« Je vais donc dire comment était réglée l’ancienne éducation. »</span><br><small>v. 961</small></p><figcaption>Le mot <em>paideia</em> est au centre : le débat porte sur la formation entière du jeune homme.</figcaption></figure>
+<figure><blockquote lang="grc">ἐμὲ παῖδ’ ὄντ’ ἔτυπτες;</blockquote><p><span class="iq">« Quand j’étais enfant, tu me frappais ? »</span><br><small>v. 1409</small></p><figcaption>Phidippide part de la correction paternelle pour justifier la sienne. La méthode apprise renverse la hiérarchie entre maître et élève, père et fils.</figcaption></figure>
+<h1 id="lucrece-de-la-nature-des-choses" class="h1">Lucrèce, De la nature des choses</h1>
+<p><small>Rome, <span class="date">Ier siècle av. J.-C.</span> Six livres en hexamètres, adressés à Memmius.</small></p>
+<p>Le poème expose la physique d’Épicure pour délivrer de la peur des dieux et de la mort : atomes et vide (I), mouvements des atomes (II), âme mortelle (III), perceptions et désir (IV), formation du monde et des sociétés (V), phénomènes célestes et terrestres, jusqu’à la peste d’Athènes (VI). Connaître les causes a donc un but moral : la tranquillité.</p>
+<h2 id="le-maitre-et-le-disciple" class="h2">Le maître et le disciple</h2>
+<p>Épicure est célébré comme celui qui a osé le premier (I, 62-79), puis comme un père et presque un dieu (III et V). Lucrèce se compare à l’abeille qui butine ses écrits (III, 9-13), image à rapprocher de Sénèque. La tension est féconde : le poème libère de la superstition mais demande une grande fidélité à un maître.</p>
+<h2 id="le-miel-et-labsinthe" class="h2">Le miel et l’absinthe</h2>
+<aside class="note m"><p>Comme le médecin met du miel au bord de la coupe amère, Lucrèce donne à la doctrine le charme des vers (I, 936-950). Le plaisir attire, la vérité soigne. Le choix surprend, car Épicure se méfiait de la culture poétique.</p></aside>
+<h2 id="faire-voir-linvisible" class="h2">Faire voir l’invisible</h2>
+<p>Les atomes ne se voient pas : Lucrèce raisonne par <strong>analogie</strong>. Les mêmes lettres, autrement combinées, forment des mots différents, comme les mêmes atomes forment des corps différents (I, 823-829).</p>
+<h2 id="traduire-et-expliquer-lorigine-des-savoirs" class="h2">Traduire et expliquer l’origine des savoirs</h2>
+<p>Il se plaint de la pauvreté du latin face aux découvertes grecques (I, 136-139) : transmettre oblige à créer des mots et des images. Au livre V, les techniques naissent peu à peu du besoin, de l’usage et de l’expérience, et non d’un don divin. C’est un contrepoint direct au Prométhée d’Hésiode.</p>
+
+<h2 id="citations-commentees-3" class="h2">Citations commentées</h2>
+<figure><blockquote lang="la">Tantum religio potuit suadere malorum.</blockquote><p><span class="iq">« Tant la religion a pu conseiller de crimes. »</span><br><small>De la nature des choses, I, 101</small></p><figcaption>Après le sacrifice d’Iphigénie : l’ignorance des causes a des effets réels, d’où l’urgence d’enseigner.</figcaption></figure>
+<figure><blockquote lang="la">Nec me animi fallit Graiorum obscura reperta<br>difficile inlustrare Latinis uersibus esse.</blockquote><p><span class="iq">« Je n’ignore pas qu’il est difficile d’éclairer en vers latins les obscures découvertes des Grecs. »</span><br><small>I, 136-137</small></p><figcaption><em>Inlustrare</em>, mettre en lumière : traduire est aussi expliquer.</figcaption></figure>
+<figure><blockquote lang="la">Sed ueluti pueris absinthia taetra medentes<br>cum dare conantur, prius oras pocula circum<br>contingunt mellis dulci flauoque liquore.</blockquote><p><span class="iq">« Comme les médecins, pour donner aux enfants l’amère absinthe, enduisent d’abord les bords de la coupe d’un miel doux et blond. »</span><br><small>I, 936-938</small></p><figcaption>L’élève est comparé à un enfant malade : le maître est un soignant, et la séduction sert la guérison.</figcaption></figure>
+<figure><blockquote lang="la">Floriferis ut apes in saltibus omnia libant,<br>omnia nos itidem depascimur aurea dicta.</blockquote><p><span class="iq">« Comme les abeilles butinent tout dans les prés fleuris, nous nous nourrissons de toutes tes paroles d’or. »</span><br><small>III, 11-12</small></p><figcaption>Chez Lucrèce l’image dit la ferveur du disciple ; chez Sénèque elle insiste sur la transformation.</figcaption></figure>
+<figure><blockquote lang="la">Usus et impigrae simul experientia mentis<br>paulatim docuit pedetemptim progredientis.</blockquote><p><span class="iq">« L’usage et l’expérience d’un esprit actif les ont instruits peu à peu, à mesure qu’ils avançaient pas à pas. »</span><br><small>V, 1452-1453</small></p><figcaption>Les savoirs ont une histoire humaine et progressive.</figcaption></figure>
+<h1 id="ovide-lart-daimer-livre-i" class="h1">Ovide, L’Art d’aimer, livre I</h1>
+<p><small>Rome, époque d’Auguste, <span class="date">vers 1 av. J.-C.</span> Distiques élégiaques.</small></p>
+<p>Ovide annonce un programme : trouver une femme, la séduire, faire durer l’amour. Le livre I traite les deux premiers points. Il parcourt les lieux de Rome (portiques, théâtre, cirque, banquets) puis donne des méthodes : confiance en soi, complicité de la servante, lettres, promesses, soin de l’apparence.</p>
+<h2 id="une-parodie-de-traite" class="h2">Une parodie de traité</h2>
+<p>Plan annoncé, étapes, préceptes à l’impératif : tout imite le poème didactique et le manuel technique. L’amour est un <em>ars</em> comme la navigation ou la conduite des chars (v. 3-4). Le décalage entre la méthode sérieuse et l’objet léger fait le jeu.</p>
+<h2 id="lautorite-de-lexperience" class="h2">L’autorité de l’expérience</h2>
+<p>Ovide refuse de se dire inspiré par Apollon ou les Muses : l’usage guide son ouvrage (v. 25-30). C’est l’inverse d’Hésiode. Il se présente aussi en précepteur de l’Amour, comme Chiron le fut d’Achille (v. 11-17).</p>
+<h2 id="la-culture-comme-moyen" class="h2">La culture comme moyen</h2>
+<aside class="note m"><p>Vers 459 et suivants, Ovide conseille à la jeunesse romaine d’apprendre les arts libéraux et l’éloquence, utiles aussi pour séduire. La formation de l’orateur est détournée vers la conquête amoureuse, à l’opposé de l’homme de bien habile à parler de Quintilien.</p></aside>
+<p><strong>À lire avec recul :</strong> le livre présente la femme comme une proie et légitime à certains endroits la contrainte (récit des Sabines, passage sur les baisers pris de force). On l’analyse comme la construction d’un rapport de domination, sans reprendre sa justification. Ovide, relégué en <span class="date">8 apr. J.-C.</span>, invoque comme causes un poème et une « erreur » ; ce poème est généralement identifié à <em>L’Art d’aimer</em>.</p>
+
+<h2 id="citations-commentees-4" class="h2">Citations commentées</h2>
+<figure><blockquote lang="la">Siquis in hoc artem populo non nouit amandi,<br>hoc legat et lecto carmine doctus amet.</blockquote><p><span class="iq">« Si quelqu’un dans ce peuple ignore l’art d’aimer, qu’il lise ce poème et, instruit par lui, qu’il aime. »</span><br><small>L’Art d’aimer, I, 1-2</small></p><figcaption>La lecture promet à elle seule de rendre <em>doctus</em> : l’écrit remplace le maître présent, à l’inverse des craintes du <em>Phèdre</em>.</figcaption></figure>
+<figure><blockquote lang="la">Arte regendus Amor.</blockquote><p><span class="iq">« C’est par l’art qu’il faut gouverner l’Amour. »</span><br><small>I, 4</small></p><figcaption>La passion devient objet de technique et de maîtrise.</figcaption></figure>
+<figure><blockquote lang="la">Aeacidae Chiron, ego sum praeceptor Amoris.</blockquote><p><span class="iq">« Chiron fut le précepteur d’Achille, je suis celui de l’Amour. »</span><br><small>I, 17</small></p><figcaption>La comparaison héroïque grandit le poète avec ironie.</figcaption></figure>
+<figure><blockquote lang="la">Vsus opus mouet hoc: uati parete perito.</blockquote><p><span class="iq">« L’expérience inspire cette œuvre : obéissez à un poète qui s’y connaît. »</span><br><small>I, 29</small></p><figcaption><em>Usus</em> fonde l’autorité, comme chez Lucrèce il fonde les découvertes, mais pour un tout autre objet.</figcaption></figure>
+<figure><blockquote lang="la">Disce bonas artes, moneo, Romana iuuentus.</blockquote><p><span class="iq">« Apprends les arts libéraux, je te le conseille, jeunesse romaine. »</span><br><small>I, 459</small></p><figcaption>Le ton solennel du pédagogue précède un usage amoureux de l’éloquence.</figcaption></figure>
+<h1 id="comparer-les-quatre" class="h1">Comparer les quatre</h1>
+<div class="tbl"><table>
+<tr><th>Œuvre</th><th>Qui enseigne à qui</th><th>Source du savoir</th><th>But</th></tr>
+<tr><td>Travaux</td><td>Un frère à son frère</td><td>Muses, tradition, observation</td><td>Vivre justement par le travail</td></tr>
+<tr><td>Nuées</td><td>Socrate à un père puis à son fils</td><td>Spéculation et art du discours</td><td>Échapper aux dettes</td></tr>
+<tr><td>Nature</td><td>Un disciple d’Épicure à Memmius</td><td>Maître, sens et raisonnement</td><td>Se libérer de la peur</td></tr>
+<tr><td>Art d’aimer</td><td>Un « maître » à la jeunesse</td><td>Expérience revendiquée</td><td>Séduire</td></tr>
+</table></div>
+<h2 id="trois-rapprochements-utiles" class="h2">Trois rapprochements utiles</h2>
+<p><strong>Forme et mémoire.</strong> Hésiode, Lucrèce et Ovide enseignent en vers, mais pour retenir, convertir ou jouer. Aristophane fait voir l’enseignement sur scène.</p>
+<p><strong>Père et fils.</strong> Le lien familial ou quasi familial porte la transmission ; <em>Les Nuées</em> en montrent la rupture.</p>
+<p><strong>Technique et valeur.</strong> Chez Hésiode et Lucrèce, connaître doit changer la vie. Les Nuées et Ovide interrogent un savoir réduit à son efficacité.</p>
+
+<h1 id="en-dissertation" class="h1">En dissertation</h1>
+<p><strong>Sujet possible :</strong> « Enseigner, est-ce rendre meilleur ? »</p>
+<h2 id="i-lenseignement-promet-dameliorer-la-vie" class="h2">I. L’enseignement promet d’améliorer la vie</h2>
+<p>Hésiode ramène au travail et à la justice ; Lucrèce soigne l’angoisse.</p>
+<h2 id="ii-un-savoir-peut-aussi-narmer-que-linteret" class="h2">II. Un savoir peut aussi n’armer que l’intérêt</h2>
+<p>Phidippide devient habile et violent ; Ovide fait de l’éloquence un outil de conquête.</p>
+<h2 id="iii-tout-depend-de-lappropriation" class="h2">III. Tout dépend de l’appropriation</h2>
+<p>Il faut une disposition chez l’élève (Hésiode), un désir d’écouter (le miel de Lucrèce) et un jugement sur ce qu’on reçoit (Ménon, abeilles de Sénèque). Le lecteur d’Ovide lui-même doit percevoir le jeu pour ne pas tout prendre à la lettre.</p>
+
+</div></main></div></div>
+<button type="button" class="totop" id="totop" hidden>↑ Haut</button>
+<script>
+(function(){
+  var drawer=document.getElementById('drawer');
+  var main=document.getElementById('top');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(id){
+    var el=document.getElementById(id); if(!el) return;
+    var y=el.getBoundingClientRect().top-main.getBoundingClientRect().top+main.scrollTop-12;
+    main.scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href^="#"]');
+    if(a){
+      e.preventDefault();
+      drawer.classList.remove('on');
+      go(a.getAttribute('href').slice(1));
+      return;
+    }
+    var t=e.target.closest&&e.target.closest('.tog');
+    if(t){
+      var li=t.closest('li'); var o=li.classList.toggle('open');
+      t.setAttribute('aria-expanded',o?'true':'false');
+    }
+  });
+  document.getElementById('openToc').addEventListener('click',function(){drawer.classList.add('on')});
+  document.getElementById('closeToc').addEventListener('click',function(){drawer.classList.remove('on')});
+  drawer.addEventListener('click',function(e){if(e.target===drawer) drawer.classList.remove('on')});
+
+  var heads=[].slice.call(document.querySelectorAll('h1.h1,h2.h2,h3.h3,h4.h4'));
+  var links={};
+  [].forEach.call(document.querySelectorAll('.toc a'),function(a){
+    var id=a.getAttribute('data-id'); (links[id]=links[id]||[]).push(a);
+  });
+  var cur=document.getElementById('curSec'), totop=document.getElementById('totop');
+  var lastId=null;
+  function clearActive(){[].forEach.call(document.querySelectorAll('.toc a.active'),function(a){a.classList.remove('active')})}
+  function setActive(id){
+    if(id===lastId) return; lastId=id;
+    clearActive();
+    (links[id]||[]).forEach(function(a){
+      a.classList.add('active');
+      var li=a.closest('li');
+      while(li){
+        if(li.classList.contains('hk')){li.classList.add('open');var b=li.querySelector(':scope>.row>.tog'); if(b) b.setAttribute('aria-expanded','true');}
+        li=li.parentElement&&li.parentElement.closest('li');
+      }
+    });
+    var h=document.getElementById(id); cur.textContent=h?h.textContent.replace(/\s+/g,' ').trim():'';
+    var box=document.querySelector('.side'), act=box&&box.querySelector('a.active');
+    if(act&&box.offsetParent!==null){
+      var r=act.getBoundingClientRect(), br=box.getBoundingClientRect();
+      if(r.top<br.top+40||r.bottom>br.bottom-40) box.scrollTop+=r.top-br.top-br.height/3;
+    }
+  }
+  function onScroll(){
+    totop.hidden = main.scrollTop<600;
+    var mt=main.getBoundingClientRect().top, best=null;
+    for(var i=0;i<heads.length;i++){
+      if(heads[i].getBoundingClientRect().top-mt<=90) best=heads[i]; else break;
+    }
+    if(best) setActive(best.id); else { lastId=null; cur.textContent=''; clearActive(); }
+  }
+  var tick=false;
+  main.addEventListener('scroll',function(){ if(!tick){tick=true;requestAnimationFrame(function(){tick=false;onScroll()})} },{passive:true});
+  totop.addEventListener('click',function(){main.scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  onScroll();
+})();
+</script>
+</body></html>
